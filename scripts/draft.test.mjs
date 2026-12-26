@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   PLAYERS, EMPTY_DRAFT, TOTAL_PICKS, pickerAt, makePick, makeBomb, drawBombs, undo,
-  blockedReason, rosterOf, missingQuarters, penaltyPercent,
+  blockedReason, rosterOf, missingQuarters, penaltyPercent, dropPick, filled, taken,
 } from '../src/draft/logic.ts';
 
 const movies = new Map(
@@ -70,4 +70,24 @@ test('bombs must be undrafted, in turn, and can be undone', () => {
 
 test('each full $10M over the cap costs 1% of profit', () => {
   assert.deepEqual([900, 1009, 1010, 1050, 1100, 3000].map(penaltyPercent), [0, 0, 1, 5, 10, 100]);
+});
+
+test('dropping a movie frees it and keeps the turn until it is replaced', () => {
+  let s = { ...EMPTY_DRAFT, order: ['Nichols', 'Evan'] };
+  const pick = (id) => { s = makePick(s, movies, id, filled(s.picks)); };
+  ['m0', 'm1', 'm2'].forEach(pick); // Nichols, Evan, Evan: now Nichols, round 2
+  assert.equal(dropPick(s, 'm1', 'Nichols'), s); // not theirs
+  assert.equal(dropPick(s, 'm1', 'Evan'), s); // not their turn
+  const before = s;
+  s = dropPick(s, 'm0', 'Nichols');
+  const dropped = s;
+  assert.equal(taken(s).has('m0'), false);
+  assert.deepEqual(undo(dropped).picks, before.picks);
+  pick('m3');
+  assert.deepEqual(s.picks, ['m3', 'm1', 'm2']); // same turn
+  assert.deepEqual(undo(s).picks, dropped.picks);
+  pick('m4');
+  assert.deepEqual(rosterOf(s, movies, 'Nichols').map((m) => m.id), ['m3', 'm4']);
+  pick('m0'); // Evan's turn-mate can take the dropped movie later
+  assert.equal(s.picks.filter((id) => id === 'm0').length, 1);
 });

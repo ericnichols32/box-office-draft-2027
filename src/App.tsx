@@ -16,6 +16,9 @@ import {
   quarterOf,
   taken,
   undo,
+  dropPick,
+  emptySlots,
+  filled,
   type DraftState,
   type Movie,
   type Player,
@@ -185,9 +188,19 @@ interface TeamProps {
   /** Narrow cards while picking; the full season layout once the draft is over. */
   compact: boolean;
   sort: SortKey;
+  /** Set only while this player may drop a movie. */
+  onDrop?: (movie: Movie) => void;
 }
 
-function Row({ movie, poster, from, compact }: { movie: Movie; poster: string | undefined; from?: Player; compact: boolean }) {
+interface RowProps {
+  movie: Movie;
+  poster: string | undefined;
+  from?: Player;
+  compact: boolean;
+  onDrop?: (movie: Movie) => void;
+}
+
+function Row({ movie, poster, from, compact, onDrop }: RowProps) {
   return (
     <div className="movie-row">
       <div className="movie-poster-col">
@@ -211,6 +224,11 @@ function Row({ movie, poster, from, compact }: { movie: Movie; poster: string | 
         </div>
       </div>
       {!compact && <Figures movie={movie} />}
+      {onDrop && (
+        <button className="drop-pick" title="Drop this movie" aria-label={`Drop ${movie.title}`} onClick={() => onDrop(movie)}>
+          ✕
+        </button>
+      )}
     </div>
   );
 }
@@ -282,7 +300,7 @@ function Missed({ movies, posters }: { movies: Movie[]; posters: Record<string, 
   );
 }
 
-function Team({ player, state, movies, posters, active, leading, compact, sort }: TeamProps) {
+function Team({ player, state, movies, posters, active, leading, compact, sort, onDrop }: TeamProps) {
   const score = teamScore(state, movies, player);
   const guessed = score.roster.reduce((sum, m) => sum + (m.estimated ? (m.budget ?? 0) : 0), 0);
   const missing = missingQuarters(score.roster);
@@ -324,7 +342,7 @@ function Team({ player, state, movies, posters, active, leading, compact, sort }
 
       <div className="movies-list">
         {rows.map((r) => (
-          <Row key={r.movie.id} movie={r.movie} poster={posters[r.movie.id]} from={r.from} compact={compact} />
+          <Row key={r.movie.id} movie={r.movie} poster={posters[r.movie.id]} from={r.from} compact={compact} onDrop={onDrop} />
         ))}
       </div>
 
@@ -387,6 +405,7 @@ export default function App() {
 
   const { order, picks, bombs } = state;
   const drafting = !!order && picks.length < TOTAL_PICKS;
+  const owed = emptySlots(state).length;
   const bombTurn = bombs?.find((b) => b.movieId === null);
   const picker = drafting ? pickerAt(order, picks.length) : bombTurn?.from;
   const used = taken(state);
@@ -404,7 +423,7 @@ export default function App() {
   const chosen = choice && !used.has(choice) ? movies.get(choice) : undefined;
   const confirm = () => {
     if (!chosen) return;
-    const count = picks.length;
+    const count = filled(picks);
     save((s) => (drafting ? makePick(s, movies, chosen.id, count) : makeBomb(s, chosen.id, picker!)));
   };
 
@@ -431,6 +450,7 @@ export default function App() {
                   Round {Math.floor(picks.length / order.length) + 1} · Pick {picks.length + 1} of {TOTAL_PICKS}
                 </small>
                 <strong>{picker} is picking</strong>
+                {owed > 0 && <small className="owed">{owed + 1} movies to pick this turn</small>}
                 {picks.length + 1 < TOTAL_PICKS && <small>Next: {pickerAt(order, picks.length + 1)}</small>}
               </>
             ) : bombTurn ? (
@@ -461,7 +481,13 @@ export default function App() {
           </div>
           <section className={picker ? 'columns compact' : 'columns'}>
             {order.map((p) => (
-              <Team key={p} player={p} state={state} movies={movies} posters={posters} active={p === picker} leading={p === leader} compact={!!picker} sort={teamSort} />
+              <Team key={p} player={p} state={state} movies={movies} posters={posters} active={p === picker} leading={p === leader} compact={!!picker} sort={teamSort} onDrop={
+                drafting && p === picker
+                  ? (m) =>
+                      window.confirm(`Drop ${m.title}? Anyone can draft it, and ${p} picks a replacement this turn.`) &&
+                      save((s) => dropPick(s, m.id, p))
+                  : undefined
+              } />
             ))}
           </section>
         </>

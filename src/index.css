@@ -773,3 +773,11 @@ h2 { font-size: 20px; }
 .bonus-status { display: flex; justify-content: space-between; gap: 8px; }
 .bonus-final { text-transform: none; letter-spacing: 0; }
 .bonus-lock { margin-top: 16px; text-align: center; }
+
+.compact .movie-info { flex: 1; min-width: 0; }
+.drop-pick { margin-left: auto; flex-shrink: 0; background: none; border: 0; padding: 4px 6px; color: var(--text-dim); font-size: 14px; cursor: pointer; opacity: 0; }
+.movie-row:hover .drop-pick, .drop-pick:focus-visible { opacity: 1; }
+.drop-pick:hover { color: #ff6b6b; }
+/* Phones have no hover. */
+@media (hover: none) { .drop-pick { opacity: 0.7; } }
+.owed { display: block; color: var(--gold); }
