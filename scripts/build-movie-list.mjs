@@ -6,7 +6,7 @@
  * article was read over the last 60 days. Streaming-only titles are dropped:
  * they have no box office.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { api, pages } from './wiki.mjs';
 import { parseMoneyMillions } from './wikipedia-figures.mjs';
 
@@ -74,7 +74,12 @@ const movies = theatrical.map((f) => {
   };
 });
 
+// Films the league added itself survive a rebuild.
+const out = new URL('../src/data/movies.json', import.meta.url);
+const manual = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')).filter((m) => m.manual) : [];
+for (const m of manual) if (!movies.some((x) => x.id === m.id)) movies.push(m);
+
 mkdirSync(new URL('../src/data/', import.meta.url), { recursive: true });
-writeFileSync(new URL('../src/data/movies.json', import.meta.url), JSON.stringify(movies, null, 1));
+writeFileSync(out, JSON.stringify(movies, null, 1));
 console.log(`parsed ${films.length}, kept ${movies.length}, posters ${movies.filter((m) => m.posterUrl).length}, budgets ${movies.filter((m) => m.budget).length}`);
 for (const m of movies) console.log(m.releaseDate.slice(5), m.title, m.budget ?? '', m.posterUrl ? '' : '(no poster)');

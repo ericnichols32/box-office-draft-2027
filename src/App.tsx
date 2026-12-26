@@ -25,9 +25,14 @@ import { store, type Extras } from './draft/store';
 
 const money = (m: number) => (m >= 1000 ? `$${+(m / 1000).toFixed(3)}B` : `$${+m.toFixed(1)}M`);
 const shortDate = (d: string) =>
-  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  !d ? 'Date TBA' : new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 /** Today in the viewer's own time zone, as YYYY-MM-DD. */
 const today = () => new Date().toLocaleDateString('en-CA');
+
+/** An empty release date means none has been announced. */
+const isOut = (m: Movie) => m.releaseDate !== '' && m.releaseDate <= today();
+/** Sorts undated films last. */
+const dateKey = (m: Movie) => m.releaseDate || '9999';
 
 const signed = (m: number) => `${m < 0 ? '−' : '+'}${money(Math.abs(m))}`;
 const budgetKind = (m: Movie) => (m.estimated ? 'estimated' : m.budgetEntered ? 'entered' : 'listed');
@@ -213,7 +218,7 @@ function Row({ movie, poster, from, compact }: { movie: Movie; poster: string | 
 function Figures({ movie }: { movie: Movie }) {
   const profit = profitOf(movie);
   const canEditBudget = movie.estimated || movie.budgetEntered || movie.budget === null;
-  const canEditGross = movie.grossEntered || (movie.gross == null && movie.releaseDate <= today());
+  const canEditGross = movie.grossEntered || (movie.gross == null && isOut(movie));
   return (
     <div className="movie-figures">
       <div className="movie-stat">
@@ -283,9 +288,9 @@ function Team({ player, state, movies, posters, active, leading, compact, sort }
   const missing = missingQuarters(score.roster);
   const value = (m: Movie) => (sort === 'budget' ? m.budget : sort === 'gross' ? m.gross : profitOf(m)) ?? -Infinity;
   const rows = [...score.rows].sort((a, b) =>
-    sort === 'release' ? a.movie.releaseDate.localeCompare(b.movie.releaseDate) : value(b.movie) - value(a.movie) || 0,
+    sort === 'release' ? dateKey(a.movie).localeCompare(dateKey(b.movie)) : value(b.movie) - value(a.movie) || 0,
   );
-  const released = rows.filter((r) => r.movie.releaseDate <= today()).length;
+  const released = rows.filter((r) => isOut(r.movie)).length;
 
   return (
     <div className={`player-column ${active || leading ? 'leading' : ''}`}>
@@ -394,7 +399,7 @@ export default function App() {
     .filter((m) => !used.has(m.id))
     .filter((m) => !quarter || quarterOf(m) === quarter)
     .filter((m) => m.title.toLowerCase().includes(search.toLowerCase()));
-  if (sort === 'date') shown.sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
+  if (sort === 'date') shown.sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
 
   const chosen = choice && !used.has(choice) ? movies.get(choice) : undefined;
   const confirm = () => {

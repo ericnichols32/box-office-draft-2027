@@ -758,5 +758,50 @@
   "releaseDate": "2027-01-15",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c4/American_Dollhouse_poster.jpg"
+ },
+ {
+  "id": "24-jump-street",
+  "title": "24 Jump Street",
+  "article": null,
+  "releaseDate": "2027-12-10",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "article": null,
+  "releaseDate": "2027-11-11",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
+  "id": "riddick-furya",
+  "title": "Riddick: Furya",
+  "article": null,
+  "releaseDate": "",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
+  "id": "the-riders",
+  "title": "The Riders",
+  "article": "The Riders (film)",
+  "releaseDate": "",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
+  "id": "jack-of-spades",
+  "title": "Jack of Spades",
+  "article": "Jack of Spades (2027 film)",
+  "releaseDate": "",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
  }
 ]

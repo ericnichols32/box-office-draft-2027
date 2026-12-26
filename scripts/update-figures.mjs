@@ -48,7 +48,8 @@ for (const m of withArticle) {
   const date = releaseDate(infoboxField(wikitext, 'released'));
   // An article dated before the season is an older film of the same name.
   if (date && date < '2027') continue;
-  const released = (date ?? m.releaseDate) <= today;
+  const known = date ?? m.releaseDate;
+  const released = known !== '' && known <= today;
   const poster = images.get(m.article)?.thumbnail?.source?.split('?')[0];
   const next = {
     budget: parseMoneyMillions(infoboxField(wikitext, 'budget')),

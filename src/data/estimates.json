@@ -350,5 +350,25 @@
  "american-dollhouse": {
   "budget": 2,
   "basis": "Our guess: very small horror"
+ },
+ "24-jump-street": {
+  "budget": 70,
+  "basis": "Based on 22 Jump Street"
+ },
+ "treasure-island": {
+  "budget": 100,
+  "basis": "Own guess"
+ },
+ "riddick-furya": {
+  "budget": 40,
+  "basis": "Based on Riddick (2013)"
+ },
+ "the-riders": {
+  "budget": 40,
+  "basis": "Own guess"
+ },
+ "jack-of-spades": {
+  "budget": 30,
+  "basis": "Own guess"
  }
 }
