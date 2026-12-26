@@ -76,8 +76,11 @@ const movies = theatrical.map((f) => {
 
 // Films the league added itself survive a rebuild.
 const out = new URL('../src/data/movies.json', import.meta.url);
-const manual = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')).filter((m) => m.manual) : [];
-for (const m of manual) if (!movies.some((x) => x.id === m.id)) movies.push(m);
+// Each keeps the place it was given in the list.
+const before = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : [];
+before.forEach((m, i) => {
+  if (m.manual && !movies.some((x) => x.id === m.id)) movies.splice(i, 0, m);
+});
 
 mkdirSync(new URL('../src/data/', import.meta.url), { recursive: true });
 writeFileSync(out, JSON.stringify(movies, null, 1));

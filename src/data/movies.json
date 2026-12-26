@@ -136,6 +136,15 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bd/The_Mummy_Book_of_the_Dead_logo.jpg"
  },
  {
+  "id": "24-jump-street",
+  "title": "24 Jump Street",
+  "article": null,
+  "releaseDate": "2027-12-10",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
   "id": "gatto-film",
   "title": "Gatto",
   "article": "Gatto (film)",
@@ -240,6 +249,15 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Beekeeper_2_poster.jpeg"
  },
  {
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "article": null,
+  "releaseDate": "2027-11-11",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
   "id": "wife-dog",
   "title": "Wife & Dog",
   "article": "Wife & Dog",
@@ -294,6 +312,15 @@
   "releaseDate": "2027-07-23",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/A_Minecraft_Movie_Squared_logo.jpeg"
+ },
+ {
+  "id": "the-riders",
+  "title": "The Riders",
+  "article": "The Riders (film)",
+  "releaseDate": "2027-12-30",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
  },
  {
   "id": "cocomelon-the-movie",
@@ -758,32 +785,5 @@
   "releaseDate": "2027-01-15",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c4/American_Dollhouse_poster.jpg"
- },
- {
-  "id": "24-jump-street",
-  "title": "24 Jump Street",
-  "article": null,
-  "releaseDate": "2027-12-10",
-  "budget": null,
-  "posterUrl": null,
-  "manual": true
- },
- {
-  "id": "treasure-island",
-  "title": "Treasure Island",
-  "article": null,
-  "releaseDate": "2027-11-11",
-  "budget": null,
-  "posterUrl": null,
-  "manual": true
- },
- {
-  "id": "the-riders",
-  "title": "The Riders",
-  "article": "The Riders (film)",
-  "releaseDate": "2027-12-30",
-  "budget": null,
-  "posterUrl": null,
-  "manual": true
  }
 ]
