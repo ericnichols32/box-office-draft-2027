@@ -105,6 +105,15 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a3/Remain_poster.jpeg"
  },
  {
+  "id": "the-bluey-movie",
+  "title": "The Bluey Movie",
+  "article": "The Bluey Movie",
+  "releaseDate": "2027-08-06",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Bluey_Movie_teaser_poster.jpg",
+  "manual": true
+ },
+ {
   "id": "ice-age-boiling-point",
   "title": "Ice Age: Boiling Point",
   "article": "Ice Age: Boiling Point",
@@ -260,6 +269,15 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e6/How_to_Train_Your_Dragon_2_%282027%29_poster.jpeg"
  },
  {
+  "id": "compassionate-release",
+  "title": "Compassionate Release",
+  "article": "Compassionate Release (film)",
+  "releaseDate": "2027-10-01",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
   "id": "slayground-2027-film",
   "title": "Slayground",
   "article": "Slayground (2027 film)",
@@ -333,12 +351,30 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4e/The_Housemaid%27s_Secret_poster.jpg"
  },
  {
+  "id": "blair-witch-project-2027-film",
+  "title": "Blair Witch Project",
+  "article": "Blair Witch Project (2027 film)",
+  "releaseDate": "2027-09-24",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
   "id": "a-minecraft-movie-squared",
   "title": "A Minecraft Movie Squared",
   "article": "A Minecraft Movie Squared",
   "releaseDate": "2027-07-23",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/A_Minecraft_Movie_Squared_logo.jpeg"
+ },
+ {
+  "id": "tomorrow-and-tomorrow-and-tomorrow",
+  "title": "Tomorrow, and Tomorrow, and Tomorrow",
+  "article": null,
+  "releaseDate": "2027-11-12",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
  },
  {
   "id": "the-riders",
@@ -364,6 +400,15 @@
   "releaseDate": "2027-02-26",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg"
+ },
+ {
+  "id": "the-haunting-of-hotel-transylvania",
+  "title": "The Haunting of Hotel Transylvania",
+  "article": null,
+  "releaseDate": "2027-10-08",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
  },
  {
   "id": "the-families-stone",
@@ -486,6 +531,15 @@
   "posterUrl": null
  },
  {
+  "id": "sleepover-2027-film",
+  "title": "Sleepover",
+  "article": "Sleepover (2027 film)",
+  "releaseDate": "2027-10-08",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
+ },
+ {
   "id": "paris-paramount",
   "title": "Paris Paramount",
   "article": "Paris Paramount",
@@ -570,14 +624,6 @@
   "title": "The Hole",
   "article": "The Hole (2027 film)",
   "releaseDate": "2027-06-25",
-  "budget": null,
-  "posterUrl": null
- },
- {
-  "id": "greyhound-2",
-  "title": "Greyhound 2",
-  "article": "Greyhound 2",
-  "releaseDate": "2027-05-28",
   "budget": null,
   "posterUrl": null
  },

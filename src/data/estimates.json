@@ -239,10 +239,6 @@
   "budget": 20,
   "basis": "Our guess: smaller thriller"
  },
- "greyhound-2": {
-  "budget": 70,
-  "basis": "Greyhound cost $50.3M"
- },
  "shiver-2027-film": {
   "budget": 25,
   "basis": "Our guess: shark thriller"
@@ -373,6 +369,30 @@
  },
  "what-happens-at-night": {
   "budget": 150,
+  "basis": "Own guess"
+ },
+ "the-bluey-movie": {
+  "budget": 80,
+  "basis": "Own guess"
+ },
+ "compassionate-release": {
+  "budget": 90,
+  "basis": "Own guess"
+ },
+ "blair-witch-project-2027-film": {
+  "budget": 10,
+  "basis": "Own guess"
+ },
+ "tomorrow-and-tomorrow-and-tomorrow": {
+  "budget": 40,
+  "basis": "Own guess"
+ },
+ "the-haunting-of-hotel-transylvania": {
+  "budget": 75,
+  "basis": "Based on earlier films in the series"
+ },
+ "sleepover-2027-film": {
+  "budget": 15,
   "basis": "Own guess"
  }
 }
