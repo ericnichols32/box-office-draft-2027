@@ -304,6 +304,20 @@ function Missed({ movies, posters }: { movies: Movie[]; posters: Record<string, 
   );
 }
 
+const EDIT_KEY = 'draft2027-edit';
+
+/** Opening the site with ?edit turns on poster editing for this browser only; ?edit=off ends it. */
+function readEditing() {
+  const asked = new URLSearchParams(window.location.search).get('edit');
+  try {
+    if (asked === 'off') localStorage.removeItem(EDIT_KEY);
+    else if (asked !== null) localStorage.setItem(EDIT_KEY, '1');
+    return localStorage.getItem(EDIT_KEY) === '1';
+  } catch {
+    return asked !== null && asked !== 'off';
+  }
+}
+
 function Team({ player, state, movies, posters, active, leading, compact, sort, onDrop, note }: TeamProps) {
   const score = teamScore(state, movies, player);
   const missing = missingQuarters(score.roster);
@@ -385,6 +399,17 @@ export default function App() {
   const { posters } = extras;
   const [mock, setMock] = useState(loadPractice);
   const [settingUp, setSettingUp] = useState(false);
+  const [editing, setEditing] = useState(readEditing);
+  const stopEditing = () => {
+    try {
+      localStorage.removeItem(EDIT_KEY);
+    } catch {
+      // Nothing was stored.
+    }
+    // Otherwise a reload of the ?edit address would turn it straight back on.
+    window.history.replaceState(null, '', window.location.pathname);
+    setEditing(false);
+  };
 
   useEffect(() => savePractice(mock), [mock]);
   useEffect(() => store.subscribe(setState, (e) => setError(e.message)), []);
@@ -415,7 +440,7 @@ export default function App() {
   const bombTurn = bombs?.find((b) => b.movieId === null);
   const picker = drafting ? pickerAt(order, picks.length) : bombTurn?.from;
   // Until the real draft order is entered, everyone plays with a mock team.
-  const practising = !order && !settingUp;
+  const practising = !order && !settingUp && !editing;
   const editMock = (change: (m: Practice) => Practice) => setMock(change);
   const name = mock.name;
   const mockIds = (name ? (mock.teams[name] ?? []) : []).filter((id) => movies.has(id));
@@ -459,6 +484,15 @@ export default function App() {
     </header>
     <main>
       {!store.shared && <p className="warning">Local test copy: nothing here reaches the live site.</p>}
+
+      {!order && editing && !settingUp && (
+        <section className="panel practice">
+          <p>
+            <strong>Poster editing.</strong> Only your browser sees this. Use ✎ on a movie to upload its poster.
+          </p>
+          <button onClick={stopEditing}>Back to practice</button>
+        </section>
+      )}
 
       {practising && (
         <>
