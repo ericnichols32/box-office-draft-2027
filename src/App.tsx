@@ -510,6 +510,7 @@ export default function App() {
             })}
           </section>
           <AddMovie onAdd={(m) => save((s) => ({ ...s, added: [...s.added, m] }))} />
+          <Bonuses state={state} movies={movies} save={save} />
         </>
       )}
 
