@@ -54,7 +54,12 @@ const titles = top.flatMap((f) => f.article ?? []);
 const images = await pages(titles, { prop: 'pageimages', piprop: 'thumbnail', pilicense: 'any', pithumbsize: '300', pilimit: '50' });
 const content = await pages(titles, { prop: 'revisions', rvprop: 'content', rvslots: 'main' });
 
-const movies = top.map((f) => {
+// The list page often names only the studio, so check each article's distributor:
+// "via Prime Video" and the like mean it never reaches theaters.
+const STREAMING_ONLY = /\|\s*distributor\s*=[^\n]*via[^\n]*(Prime Video|Netflix|Apple TV|Hulu|Disney\+|Peacock|HBO Max|Paramount\+)/i;
+const theatrical = top.filter((f) => !STREAMING_ONLY.test(content.get(f.article)?.revisions?.[0]?.slots?.main?.content ?? ''));
+
+const movies = theatrical.map((f) => {
   const poster = images.get(f.article)?.thumbnail?.source?.split('?')[0];
   const wikitext = content.get(f.article)?.revisions?.[0]?.slots?.main?.content ?? '';
   const budget = wikitext.match(/\|\s*budget\s*=([\s\S]*?)(?=\n\s*\||\n\}\})/i);

@@ -35,10 +35,6 @@
   "budget": 80,
   "basis": "Our guess: mid-size studio comedy"
  },
- "voltron-film": {
-  "budget": 150,
-  "basis": "Our guess: effects-heavy action"
- },
  "remain-film": {
   "budget": 40,
   "basis": "Our guess: mid-budget drama thriller"
@@ -183,10 +179,6 @@
   "budget": 30,
   "basis": "Our guess: family film"
  },
- "red-white-royal-wedding": {
-  "budget": 30,
-  "basis": "Our guess: sequel to a streaming romance"
- },
  "untitled-ocean-s-eleven-prequel": {
   "budget": 120,
   "basis": "Our guess: star ensemble heist"
@@ -194,10 +186,6 @@
  "the-revenge-of-la-llorona": {
   "budget": 15,
   "basis": "The Curse of La Llorona cost $9M"
- },
- "road-house-2-2027-film": {
-  "budget": 85,
-  "basis": "Road House (2024) cost $85M"
  },
  "the-conjuring-first-communion": {
   "budget": 55,
@@ -286,10 +274,6 @@
  "drag-2026-film": {
   "budget": 5,
   "basis": "Our guess: small horror"
- },
- "subversion-film": {
-  "budget": 40,
-  "basis": "Our guess: mid-budget thriller"
  },
  "beach-read-film": {
   "budget": 35,

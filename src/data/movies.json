@@ -80,14 +80,6 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Panic_Carefully_Poster.jpg"
  },
  {
-  "id": "voltron-film",
-  "title": "Voltron",
-  "article": "Voltron (film)",
-  "releaseDate": "2027-05-05",
-  "budget": null,
-  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Voltron_film.jpg"
- },
- {
   "id": "anything-but-ghosts",
   "title": "Anything but Ghosts",
   "article": "Anything but Ghosts",
@@ -400,14 +392,6 @@
   "posterUrl": null
  },
  {
-  "id": "red-white-royal-wedding",
-  "title": "Red, White & Royal Wedding",
-  "article": "Red, White & Royal Wedding",
-  "releaseDate": "2027-02-10",
-  "budget": null,
-  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/Red%2C_White_%26_Royal_Wedding_film_poster.jpg"
- },
- {
   "id": "untitled-ocean-s-eleven-prequel",
   "title": "Untitled Ocean's Eleven prequel",
   "article": "Untitled Ocean's Eleven prequel",
@@ -422,14 +406,6 @@
   "releaseDate": "2027-05-21",
   "budget": null,
   "posterUrl": null
- },
- {
-  "id": "road-house-2-2027-film",
-  "title": "Road House 2",
-  "article": "Road House 2 (2027 film)",
-  "releaseDate": "2027-03-31",
-  "budget": null,
-  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/43/Road_House_2_poster.jpeg"
  },
  {
   "id": "the-conjuring-first-communion",
@@ -576,14 +552,6 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/A_Place_in_Hell_poster.jpeg"
  },
  {
-  "id": "you-deserve-each-other",
-  "title": "You Deserve Each Other",
-  "article": "You Deserve Each Other",
-  "releaseDate": "2027-01-06",
-  "budget": 23,
-  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/You_Deserve_Each_Other_poster.jpeg"
- },
- {
   "id": "untitled-teenage-mutant-ninja-turtles-mutant-mayhem-sequel",
   "title": "Untitled Teenage Mutant Ninja Turtles: Mutant Mayhem sequel",
   "article": "Untitled Teenage Mutant Ninja Turtles: Mutant Mayhem sequel",
@@ -622,14 +590,6 @@
   "releaseDate": "2027-01-29",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/DRAG_2026_FILM.jpeg"
- },
- {
-  "id": "subversion-film",
-  "title": "Subversion",
-  "article": "Subversion (film)",
-  "releaseDate": "2027-02-03",
-  "budget": null,
-  "posterUrl": null
  },
  {
   "id": "beach-read-film",
