@@ -1,0 +1,281 @@
+import { useEffect, useMemo, useState } from 'react';
+import movieList from './data/movies.json';
+import {
+  BUDGET_CAP,
+  EMPTY_DRAFT,
+  PLAYERS,
+  TOTAL_PICKS,
+  blockedReason,
+  makeBomb,
+  makePick,
+  missingQuarters,
+  overagePenalty,
+  pickerAt,
+  quarterOf,
+  rosterOf,
+  spent,
+  taken,
+  undo,
+  type DraftState,
+  type Movie,
+  type Player,
+} from './draft/logic';
+import { store } from './draft/store';
+
+const money = (m: number) => (m >= 1000 ? `$${+(m / 1000).toFixed(3)}B` : `$${+m.toFixed(1)}M`);
+const shortDate = (d: string) =>
+  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+function Poster({ movie }: { movie: Movie }) {
+  return movie.posterUrl ? (
+    <img className="poster" src={movie.posterUrl} alt="" loading="lazy" />
+  ) : (
+    <div className="poster placeholder">{movie.title}</div>
+  );
+}
+
+function OrderSetup({ onStart }: { onStart: (order: Player[]) => void }) {
+  const [order, setOrder] = useState<Player[]>([]);
+  return (
+    <section className="panel">
+      <h2>Enter the draft order</h2>
+      <p>Tap the names from first pick to last.</p>
+      <div className="row">
+        {PLAYERS.map((p) => (
+          <button key={p} disabled={order.includes(p)} onClick={() => setOrder([...order, p])}>
+            {order.includes(p) ? `${order.indexOf(p) + 1}. ` : ''}
+            {p}
+          </button>
+        ))}
+      </div>
+      <div className="row">
+        <button className="primary" disabled={order.length < PLAYERS.length} onClick={() => onStart(order)}>
+          Start draft
+        </button>
+        <button disabled={!order.length} onClick={() => setOrder([])}>
+          Clear
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function AddMovie({ onAdd }: { onAdd: (movie: Movie) => void }) {
+  const [title, setTitle] = useState('');
+  const [date, setDate] = useState('');
+  const [budget, setBudget] = useState('');
+  return (
+    <details className="panel">
+      <summary>Add a movie that is not listed</summary>
+      <form
+        className="row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onAdd({
+            id: `added-${Date.now()}`,
+            title: title.trim(),
+            releaseDate: date,
+            budget: budget ? Number(budget) : null,
+            posterUrl: null,
+          });
+          setTitle('');
+          setDate('');
+          setBudget('');
+        }}
+      >
+        <input required placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <input required type="date" min="2027-01-01" max="2027-12-31" value={date} onChange={(e) => setDate(e.target.value)} />
+        <input type="number" min="0" step="any" placeholder="Budget in $M (optional)" value={budget} onChange={(e) => setBudget(e.target.value)} />
+        <button type="submit">Add</button>
+      </form>
+    </details>
+  );
+}
+
+function Team({ player, state, movies, active }: { player: Player; state: DraftState; movies: Map<string, Movie>; active: boolean }) {
+  const roster = rosterOf(state, movies, player);
+  const total = spent(roster);
+  const unknown = roster.filter((m) => m.budget === null).length;
+  const bomb = state.bombs?.find((b) => b.to === player && b.movieId);
+  const bombMovie = bomb?.movieId ? movies.get(bomb.movieId) : undefined;
+  const missing = missingQuarters(roster);
+  return (
+    <div className={`team ${active ? 'active' : ''}`}>
+      <h3>{player}</h3>
+      <div className="chips">
+        {[1, 2, 3, 4].map((q) => (
+          <span key={q} className={`chip ${missing.includes(q) ? '' : 'done'}`}>
+            Q{q}
+            {missing.includes(q) ? '' : ' ✓'}
+          </span>
+        ))}
+      </div>
+      <div className={total > BUDGET_CAP ? 'spend over' : 'spend'}>
+        {money(total)} of {money(BUDGET_CAP)}
+        {total > BUDGET_CAP && ` · penalty ${money(overagePenalty(total))}`}
+        {unknown > 0 && <small>{unknown} with no budget yet</small>}
+      </div>
+      <ol>
+        {roster.map((m) => (
+          <li key={m.id}>
+            <span>{m.title}</span>
+            <small>
+              Q{quarterOf(m)} · {m.budget === null ? '—' : money(m.budget)}
+            </small>
+          </li>
+        ))}
+      </ol>
+      {bombMovie && (
+        <div className="bomb">
+          💣 {bombMovie.title}
+          <small>from {bomb!.from}</small>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  const [state, setState] = useState<DraftState | null>(null);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [quarter, setQuarter] = useState(0);
+  const [sort, setSort] = useState<'popular' | 'date'>('popular');
+  const [choice, setChoice] = useState<string | null>(null);
+
+  useEffect(() => store.subscribe(setState, (e) => setError(e.message)), []);
+
+  const movies = useMemo(
+    () => new Map([...(movieList as Movie[]), ...(state?.added ?? [])].map((m) => [m.id, m])),
+    [state?.added],
+  );
+
+  if (error) return <p className="panel">Could not reach the draft: {error}</p>;
+  if (!state) return <p className="panel">Loading the draft…</p>;
+
+  const save = (change: (s: DraftState) => DraftState) => {
+    setChoice(null);
+    store.update(change).catch((e: Error) => setError(e.message));
+  };
+
+  const { order, picks, bombs } = state;
+  const drafting = !!order && picks.length < TOTAL_PICKS;
+  const bombTurn = bombs?.find((b) => b.movieId === null);
+  const picker = drafting ? pickerAt(order, picks.length) : bombTurn?.from;
+  const used = taken(state);
+
+  const shown = [...movies.values()]
+    .filter((m) => !used.has(m.id))
+    .filter((m) => !quarter || quarterOf(m) === quarter)
+    .filter((m) => m.title.toLowerCase().includes(search.toLowerCase()));
+  if (sort === 'date') shown.sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
+
+  const chosen = choice && !used.has(choice) ? movies.get(choice) : undefined;
+  const confirm = () => {
+    if (!chosen) return;
+    const count = picks.length;
+    save((s) => (drafting ? makePick(s, movies, chosen.id, count) : makeBomb(s, chosen.id, picker!)));
+  };
+
+  return (
+    <main>
+      <header>
+        <h1>Box Office Draft 2027</h1>
+        {!store.shared && <p className="warning">Practice mode: picks are saved in this browser only.</p>}
+      </header>
+
+      {!order && <OrderSetup onStart={(o) => save((s) => (s.order ? s : { ...s, order: o }))} />}
+
+      {order && (
+        <div className="turn">
+          <div>
+            {drafting ? (
+              <>
+                <small>
+                  Round {Math.floor(picks.length / order.length) + 1} · Pick {picks.length + 1} of {TOTAL_PICKS}
+                </small>
+                <strong>{picker} is picking</strong>
+                {picks.length + 1 < TOTAL_PICKS && <small>Next: {pickerAt(order, picks.length + 1)}</small>}
+              </>
+            ) : bombTurn ? (
+              <>
+                <small>💣 Bomb round</small>
+                <strong>
+                  {bombTurn.from} is bombing {bombTurn.to}
+                </strong>
+                <small>Order: {bombs!.map((b) => `${b.from} → ${b.to}`).join(', ')}</small>
+              </>
+            ) : (
+              <strong>The draft is complete</strong>
+            )}
+          </div>
+          <button onClick={() => window.confirm('Undo the last step?') && save(undo)}>Undo</button>
+        </div>
+      )}
+
+      {order && (
+        <section className="teams">
+          {order.map((p) => (
+            <Team key={p} player={p} state={state} movies={movies} active={p === picker} />
+          ))}
+        </section>
+      )}
+
+      {(!order || picker) && (
+        <>
+          <div className="row filters">
+            <input placeholder="Search movies" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <select value={quarter} onChange={(e) => setQuarter(Number(e.target.value))}>
+              <option value={0}>All quarters</option>
+              {[1, 2, 3, 4].map((q) => (
+                <option key={q} value={q}>
+                  Q{q}
+                </option>
+              ))}
+            </select>
+            <select value={sort} onChange={(e) => setSort(e.target.value as 'popular' | 'date')}>
+              <option value="popular">Most anticipated</option>
+              <option value="date">Release date</option>
+            </select>
+          </div>
+          <section className="movies">
+            {shown.map((m) => {
+              const reason = drafting ? blockedReason(state, movies, m) : null;
+              return (
+                <button key={m.id} className="movie" disabled={!picker || !!reason} title={reason ?? ''} onClick={() => setChoice(m.id)}>
+                  <Poster movie={m} />
+                  <strong>{m.title}</strong>
+                  <small>
+                    {shortDate(m.releaseDate)} · {m.budget === null ? 'Budget TBD' : money(m.budget)}
+                  </small>
+                </button>
+              );
+            })}
+          </section>
+          <AddMovie onAdd={(m) => save((s) => ({ ...s, added: [...s.added, m] }))} />
+        </>
+      )}
+
+      {order && (
+        <button
+          className="reset"
+          onClick={() => window.confirm('Erase the whole draft for everyone? This cannot be undone.') && save(() => EMPTY_DRAFT)}
+        >
+          Reset draft
+        </button>
+      )}
+
+      {chosen && picker && (
+        <div className="confirm">
+          <span>
+            {drafting ? `${picker} drafts` : `${picker} bombs ${bombTurn!.to} with`} <strong>{chosen.title}</strong>
+          </span>
+          <button className="primary" onClick={confirm}>
+            Confirm
+          </button>
+          <button onClick={() => setChoice(null)}>Cancel</button>
+        </div>
+      )}
+    </main>
+  );
+}

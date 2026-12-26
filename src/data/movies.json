@@ -1,0 +1,802 @@
+[
+ {
+  "id": "star-wars-starfighter",
+  "title": "Star Wars: Starfighter",
+  "article": "Star Wars: Starfighter",
+  "releaseDate": "2027-05-28",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/Star_Wars%2C_Starfighter_poster.jpg"
+ },
+ {
+  "id": "man-of-tomorrow-film",
+  "title": "Man of Tomorrow",
+  "article": "Man of Tomorrow (film)",
+  "releaseDate": "2027-07-09",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-exorcist-martyrs",
+  "title": "The Exorcist: Martyrs",
+  "article": "The Exorcist: Martyrs",
+  "releaseDate": "2027-03-12",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/The_Exorcist_Martyrs_poster.jpg"
+ },
+ {
+  "id": "the-lord-of-the-rings-the-hunt-for-gollum",
+  "title": "The Lord of the Rings: The Hunt for Gollum",
+  "article": "The Lord of the Rings: The Hunt for Gollum",
+  "releaseDate": "2027-12-17",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "river-2026-film",
+  "title": "River",
+  "article": "River (2026 film)",
+  "releaseDate": "2027-01-15",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/ce/River_poster.jpeg"
+ },
+ {
+  "id": "godzilla-x-kong-supernova",
+  "title": "Godzilla x Kong: Supernova",
+  "article": "Godzilla x Kong: Supernova",
+  "releaseDate": "2027-03-26",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Godzilla_X_Kong_Supernova_logo.png"
+ },
+ {
+  "id": "remain-film",
+  "title": "Remain",
+  "article": "Remain (film)",
+  "releaseDate": "2027-02-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a3/Remain_poster.jpeg"
+ },
+ {
+  "id": "spider-man-beyond-the-spider-verse",
+  "title": "Spider-Man: Beyond the Spider-Verse",
+  "article": "Spider-Man: Beyond the Spider-Verse",
+  "releaseDate": "2027-06-18",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg"
+ },
+ {
+  "id": "sonic-the-hedgehog-4-film",
+  "title": "Sonic the Hedgehog 4",
+  "article": "Sonic the Hedgehog 4 (film)",
+  "releaseDate": "2027-03-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "avengers-secret-wars",
+  "title": "Avengers: Secret Wars",
+  "article": "Avengers: Secret Wars",
+  "releaseDate": "2027-12-17",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-mummy-book-of-the-dead",
+  "title": "The Mummy: Book of the Dead",
+  "article": "The Mummy: Book of the Dead",
+  "releaseDate": "2027-10-15",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bd/The_Mummy_Book_of_the_Dead_logo.jpg"
+ },
+ {
+  "id": "ice-age-boiling-point",
+  "title": "Ice Age: Boiling Point",
+  "article": "Ice Age: Boiling Point",
+  "releaseDate": "2027-02-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png"
+ },
+ {
+  "id": "voltron-film",
+  "title": "Voltron",
+  "article": "Voltron (film)",
+  "releaseDate": "2027-05-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Voltron_film.jpg"
+ },
+ {
+  "id": "shrek-5",
+  "title": "Shrek 5",
+  "article": "Shrek 5",
+  "releaseDate": "2027-06-30",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b6/Shrek_5_film_poster.jpg"
+ },
+ {
+  "id": "anything-but-ghosts",
+  "title": "Anything but Ghosts",
+  "article": "Anything but Ghosts",
+  "releaseDate": "2027-05-07",
+  "budget": 5,
+  "posterUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Anything_But_Ghosts_logo.webp/330px-Anything_But_Ghosts_logo.webp"
+ },
+ {
+  "id": "panic-carefully",
+  "title": "Panic Carefully",
+  "article": "Panic Carefully",
+  "releaseDate": "2027-04-09",
+  "budget": 60,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Panic_Carefully_Poster.jpg"
+ },
+ {
+  "id": "gatto-film",
+  "title": "Gatto",
+  "article": "Gatto (film)",
+  "releaseDate": "2027-03-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/GattoPoster.jpeg"
+ },
+ {
+  "id": "the-legend-of-zelda-film",
+  "title": "The Legend of Zelda",
+  "article": "The Legend of Zelda (film)",
+  "releaseDate": "2027-04-30",
+  "budget": null,
+  "posterUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/The_Legend_of_Zelda_film_logo.jpg/330px-The_Legend_of_Zelda_film_logo.jpg"
+ },
+ {
+  "id": "the-nightingale-2027-film",
+  "title": "The Nightingale",
+  "article": "The Nightingale (2027 film)",
+  "releaseDate": "2027-03-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "day-drinker",
+  "title": "Day Drinker",
+  "article": "Day Drinker",
+  "releaseDate": "2027-03-26",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Day_Drinker_poster.jpg"
+ },
+ {
+  "id": "lords-of-war",
+  "title": "Lords of War",
+  "article": "Lords of War",
+  "releaseDate": "2027-01-22",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-comeback-king",
+  "title": "The Comeback King",
+  "article": "The Comeback King",
+  "releaseDate": "2027-02-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/22/The_Comeback_King_poster.jpg"
+ },
+ {
+  "id": "frozen-3",
+  "title": "Frozen 3",
+  "article": "Frozen 3",
+  "releaseDate": "2027-11-24",
+  "budget": null,
+  "posterUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Frozen_3_logo.png/330px-Frozen_3_logo.png"
+ },
+ {
+  "id": "the-resurrection-of-the-christ-part-one",
+  "title": "The Resurrection of the Christ: Part One",
+  "article": "The Resurrection of the Christ: Part One",
+  "releaseDate": "2027-05-06",
+  "budget": 100,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1b/The_Resurrection_of_the_Christ_-_Part_One_teaserposter.jpg"
+ },
+ {
+  "id": "spaceballs-the-new-one",
+  "title": "Spaceballs: The New One",
+  "article": "Spaceballs: The New One",
+  "releaseDate": "2027-04-23",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/91/Spaceballs_2_poster.jpg"
+ },
+ {
+  "id": "the-beekeeper-2",
+  "title": "The Beekeeper 2",
+  "article": "The Beekeeper 2",
+  "releaseDate": "2027-01-15",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Beekeeper_2_poster.jpeg"
+ },
+ {
+  "id": "the-thomas-crown-affair-2027-film",
+  "title": "The Thomas Crown Affair",
+  "article": "The Thomas Crown Affair (2027 film)",
+  "releaseDate": "2027-03-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/16/The_Thomas_Crown_Affair_2027_poster.jpg"
+ },
+ {
+  "id": "children-of-blood-and-bone-film",
+  "title": "Children of Blood and Bone",
+  "article": "Children of Blood and Bone (film)",
+  "releaseDate": "2027-01-15",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/Children_of_Blood_and_Bone_%28film%29_poster.jpg"
+ },
+ {
+  "id": "the-catch-2027-film",
+  "title": "The Catch",
+  "article": "The Catch (2027 film)",
+  "releaseDate": "2027-05-21",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "wife-dog",
+  "title": "Wife & Dog",
+  "article": "Wife & Dog",
+  "releaseDate": "2027-02-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "possession-2027-film",
+  "title": "Possession",
+  "article": "Possession (2027 film)",
+  "releaseDate": "2027-06-11",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "not-alone-film",
+  "title": "Not Alone",
+  "article": "Not Alone (film)",
+  "releaseDate": "2027-04-16",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/96/Not_Alone_poster.jpeg"
+ },
+ {
+  "id": "the-great-beyond-film",
+  "title": "The Great Beyond",
+  "article": "The Great Beyond (film)",
+  "releaseDate": "2027-10-01",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "a-quiet-place-part-iii",
+  "title": "A Quiet Place Part III",
+  "article": "A Quiet Place Part III",
+  "releaseDate": "2027-07-30",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "lizard-music",
+  "title": "Lizard Music",
+  "article": "Lizard Music",
+  "releaseDate": "2027-12-25",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "slayground-2027-film",
+  "title": "Slayground",
+  "article": "Slayground (2027 film)",
+  "releaseDate": "2027-01-29",
+  "budget": 35,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/13/Slayground_poster.jpeg"
+ },
+ {
+  "id": "cocomelon-the-movie",
+  "title": "CoComelon: The Movie",
+  "article": "CoComelon: The Movie",
+  "releaseDate": "2027-02-19",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Cocomelon%2C_The_Movie_poster.jpeg"
+ },
+ {
+  "id": "a-minecraft-movie-squared",
+  "title": "A Minecraft Movie Squared",
+  "article": "A Minecraft Movie Squared",
+  "releaseDate": "2027-07-23",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/A_Minecraft_Movie_Squared_logo.jpeg"
+ },
+ {
+  "id": "k-pop-the-debut",
+  "title": "K-Pop: The Debut",
+  "article": "K-Pop: The Debut",
+  "releaseDate": "2027-02-26",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg"
+ },
+ {
+  "id": "alone-at-dawn",
+  "title": "Alone at Dawn",
+  "article": "Alone at Dawn",
+  "releaseDate": "2027-12-25",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-rescue-2027-film",
+  "title": "The Rescue",
+  "article": "The Rescue (2027 film)",
+  "releaseDate": "2027-01-29",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/The_Rescue_poster_%282027%29.jpg"
+ },
+ {
+  "id": "the-liberation-film",
+  "title": "The Liberation",
+  "article": "The Liberation (film)",
+  "releaseDate": "2027-01-08",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/The_Liberation_%28film%29_poster.jpg"
+ },
+ {
+  "id": "how-to-train-your-dragon-2-2027-film",
+  "title": "How to Train Your Dragon 2",
+  "article": "How to Train Your Dragon 2 (2027 film)",
+  "releaseDate": "2027-06-11",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-housemaid-s-secret",
+  "title": "The Housemaid's Secret",
+  "article": "The Housemaid's Secret",
+  "releaseDate": "2027-12-17",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4e/The_Housemaid%27s_Secret_poster.jpg"
+ },
+ {
+  "id": "f-a-s-t-film",
+  "title": "F.A.S.T.",
+  "article": "F.A.S.T. (film)",
+  "releaseDate": "2027-05-14",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "jason-statham-stole-my-bike",
+  "title": "Jason Statham Stole My Bike",
+  "article": "Jason Statham Stole My Bike",
+  "releaseDate": "2027-08-06",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "untitled-ocean-s-eleven-prequel",
+  "title": "Untitled Ocean's Eleven prequel",
+  "article": "Untitled Ocean's Eleven prequel",
+  "releaseDate": "2027-06-25",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "pendulum-2027-film",
+  "title": "Pendulum",
+  "article": "Pendulum (2027 film)",
+  "releaseDate": "2027-01-01",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Pendulum_2027_poster.jpg"
+ },
+ {
+  "id": "paranormal-activity-2027-film",
+  "title": "Paranormal Activity",
+  "article": "Paranormal Activity (2027 film)",
+  "releaseDate": "2027-10-22",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-revenge-of-la-llorona",
+  "title": "The Revenge of La Llorona",
+  "article": "The Revenge of La Llorona",
+  "releaseDate": "2027-02-26",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-third-parent",
+  "title": "The Third Parent",
+  "article": "The Third Parent",
+  "releaseDate": "2027-01-22",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/The_Third_Parent_poster.jpeg"
+ },
+ {
+  "id": "bad-fairies",
+  "title": "Bad Fairies",
+  "article": "Bad Fairies",
+  "releaseDate": "2027-05-21",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-conjuring-first-communion",
+  "title": "The Conjuring: First Communion",
+  "article": "The Conjuring: First Communion",
+  "releaseDate": "2027-09-10",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "skeletons-2027-film",
+  "title": "Skeletons",
+  "article": "Skeletons (2027 film)",
+  "releaseDate": "2027-06-04",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-comebacker",
+  "title": "The Comebacker",
+  "article": "The Comebacker",
+  "releaseDate": "2027-07-30",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "bad-lieutenant-tokyo",
+  "title": "Bad Lieutenant: Tokyo",
+  "article": "Bad Lieutenant: Tokyo",
+  "releaseDate": "2027-03-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Bad_Lieutenant-_Tokyo_poster.jpg"
+ },
+ {
+  "id": "untitled-daniels-film",
+  "title": "Untitled Daniels film",
+  "article": "Untitled Daniels film",
+  "releaseDate": "2027-11-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "paris-paramount",
+  "title": "Paris Paramount",
+  "article": "Paris Paramount",
+  "releaseDate": "2027-12-25",
+  "budget": 120,
+  "posterUrl": null
+ },
+ {
+  "id": "jason-film",
+  "title": "Jason",
+  "article": "Jason (film)",
+  "releaseDate": "2027-08-13",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-hole-2027-film",
+  "title": "The Hole",
+  "article": "The Hole (2027 film)",
+  "releaseDate": "2027-06-25",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "naughty-2027-film",
+  "title": "Naughty",
+  "article": "Naughty (2027 film)",
+  "releaseDate": "2027-11-05",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "a-place-in-hell",
+  "title": "A Place in Hell",
+  "article": "A Place in Hell",
+  "releaseDate": "2027-04-23",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/A_Place_in_Hell_poster.jpeg"
+ },
+ {
+  "id": "maserati-the-brothers",
+  "title": "Maserati: The Brothers",
+  "article": "Maserati: The Brothers",
+  "releaseDate": "2027-01-29",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/Maserati_the_brothers.jpg"
+ },
+ {
+  "id": "snoop-film",
+  "title": "Snoop",
+  "article": "Snoop (film)",
+  "releaseDate": "2027-08-06",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "family-movie",
+  "title": "Family Movie",
+  "article": "Family Movie",
+  "releaseDate": "2027-04-23",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "untitled-teenage-mutant-ninja-turtles-mutant-mayhem-sequel",
+  "title": "Untitled Teenage Mutant Ninja Turtles: Mutant Mayhem sequel",
+  "article": "Untitled Teenage Mutant Ninja Turtles: Mutant Mayhem sequel",
+  "releaseDate": "2027-08-13",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "seasons-2027-film",
+  "title": "Seasons",
+  "article": "Seasons (2027 film)",
+  "releaseDate": "2027-11-12",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-families-stone",
+  "title": "The Families Stone",
+  "article": "The Families Stone",
+  "releaseDate": "2027-11-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "drag-2026-film",
+  "title": "Drag",
+  "article": "Drag (2026 film)",
+  "releaseDate": "2027-01-29",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/DRAG_2026_FILM.jpeg"
+ },
+ {
+  "id": "air-bud-returns",
+  "title": "Air Bud Returns",
+  "article": "Air Bud Returns",
+  "releaseDate": "2027-01-22",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/30/Air_Bud_Returns_poster.jpg"
+ },
+ {
+  "id": "beach-read-film",
+  "title": "Beach Read",
+  "article": "Beach Read (film)",
+  "releaseDate": "2027-05-07",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "shiver-2027-film",
+  "title": "Shiver",
+  "article": "Shiver (2027 film)",
+  "releaseDate": "2027-08-13",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "crawl-2",
+  "title": "Crawl 2",
+  "article": "Crawl 2",
+  "releaseDate": "2027-07-16",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "babies-2026-film",
+  "title": "Babies",
+  "article": "Babies (2026 film)",
+  "releaseDate": "2027-02-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "wishful-thinking-2026-film",
+  "title": "Wishful Thinking",
+  "article": "Wishful Thinking (2026 film)",
+  "releaseDate": "2027-02-12",
+  "budget": 3,
+  "posterUrl": null
+ },
+ {
+  "id": "the-surgeon-film",
+  "title": "The Surgeon",
+  "article": "The Surgeon (film)",
+  "releaseDate": "2027-04-02",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "billy-knight-film",
+  "title": "Billy Knight",
+  "article": "Billy Knight (film)",
+  "releaseDate": "2027-01-08",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "hurricanna",
+  "title": "Hurricanna",
+  "article": "Hurricanna",
+  "releaseDate": "2027-01-08",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f3/Hurricanna_poster.jpg"
+ },
+ {
+  "id": "chasing-summer-film",
+  "title": "Chasing Summer",
+  "article": "Chasing Summer (film)",
+  "releaseDate": "2027-04-16",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "one-second-after-film",
+  "title": "One Second After",
+  "article": "One Second After (film)",
+  "releaseDate": "2027-04-30",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/32/One_Second_After_%28film%29_poster.jpg"
+ },
+ {
+  "id": "get-lite",
+  "title": "Get Lite",
+  "article": "Get Lite",
+  "releaseDate": "2027-08-20",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "lice-film",
+  "title": "Lice",
+  "article": "Lice (film)",
+  "releaseDate": "2027-02-05",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-summer-i-turned-pretty-the-movie",
+  "title": "The Summer I Turned Pretty: The Movie",
+  "article": "The Summer I Turned Pretty: The Movie",
+  "releaseDate": "2027-06-30",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f6/The_Summer_I_Turned_Pretty%2C_The_Movie_poster.jpg"
+ },
+ {
+  "id": "the-saviors",
+  "title": "The Saviors",
+  "article": "The Saviors",
+  "releaseDate": "2027-03-26",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "visitation-film",
+  "title": "Visitation",
+  "article": "Visitation (film)",
+  "releaseDate": "2027-01-29",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/Visitation_poster.jpg"
+ },
+ {
+  "id": "monitor-film",
+  "title": "Monitor",
+  "article": "Monitor (film)",
+  "releaseDate": "2027-04-16",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Monitor_film.jpeg"
+ },
+ {
+  "id": "play-house-film",
+  "title": "Play House",
+  "article": "Play House (film)",
+  "releaseDate": "2027-04-02",
+  "budget": 0.1,
+  "posterUrl": null
+ },
+ {
+  "id": "imaginal-disk-film",
+  "title": "Imaginal Disk",
+  "article": "Imaginal Disk (film)",
+  "releaseDate": "2027-01-27",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/89/Imaginal_Disk_poster.jpg"
+ },
+ {
+  "id": "imposters-film",
+  "title": "Imposters",
+  "article": "Imposters (film)",
+  "releaseDate": "2027-01-22",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a8/Imposters_2026_film.jpg"
+ },
+ {
+  "id": "ugly-cry-film",
+  "title": "Ugly Cry",
+  "article": "Ugly Cry (film)",
+  "releaseDate": "2027-01-08",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/72/Ugly_Cry_film_poster.jpg"
+ },
+ {
+  "id": "the-panic",
+  "title": "The Panic",
+  "article": "The Panic",
+  "releaseDate": "2027-01-22",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/The_Panic_poster.jpg"
+ },
+ {
+  "id": "kar-shi-film",
+  "title": "Karōshi",
+  "article": "Karōshi (film)",
+  "releaseDate": "2027-02-05",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Karoshi_%28film%29_poster.png"
+ },
+ {
+  "id": "american-dollhouse",
+  "title": "American Dollhouse",
+  "article": "American Dollhouse",
+  "releaseDate": "2027-01-15",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c4/American_Dollhouse_poster.jpg"
+ },
+ {
+  "id": "the-mark-2027-film",
+  "title": "The Mark",
+  "article": "The Mark (2027 film)",
+  "releaseDate": "2027-02-19",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "road-house-2-2027-film",
+  "title": "Road House 2",
+  "article": "Road House 2 (2027 film)",
+  "releaseDate": "2027-03-31",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/43/Road_House_2_poster.jpeg"
+ },
+ {
+  "id": "sleepover-2027-film",
+  "title": "Sleepover",
+  "article": "Sleepover (2027 film)",
+  "releaseDate": "2027-10-08",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "recluse-film",
+  "title": "Recluse",
+  "article": "Recluse (film)",
+  "releaseDate": "2027-05-21",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "blair-witch-project-2027-film",
+  "title": "Blair Witch Project",
+  "article": "Blair Witch Project (2027 film)",
+  "releaseDate": "2027-09-24",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "the-possession-at-gladstone-manor",
+  "title": "The Possession at Gladstone Manor",
+  "article": null,
+  "releaseDate": "2027-02-02",
+  "budget": null,
+  "posterUrl": null
+ },
+ {
+  "id": "live-like-that",
+  "title": "Live Like That",
+  "article": null,
+  "releaseDate": "2027-02-26",
+  "budget": null,
+  "posterUrl": null
+ }
+]
