@@ -6,13 +6,16 @@ export type Player = (typeof PLAYERS)[number];
 export const ROUNDS = 10;
 export const TOTAL_PICKS = ROUNDS * PLAYERS.length;
 export const BUDGET_CAP = 1000; // $ millions
-export const OVERAGE_MULTIPLIER = 2.5;
+export const PENALTY_STEP = 100; // $ millions over the cap
+export const PENALTY_PERCENT = 10; // of total profit, per full step
 
 export interface Movie {
   id: string;
   title: string;
   releaseDate: string; // YYYY-MM-DD
   budget: number | null; // $ millions
+  estimated?: boolean; // true when nobody has published the budget
+  basis?: string; // where an estimate came from
   posterUrl: string | null;
 }
 
@@ -53,8 +56,12 @@ export function missingQuarters(roster: Movie[]): number[] {
 
 export const spent = (roster: Movie[]) => roster.reduce((sum, m) => sum + (m.budget ?? 0), 0);
 
-/** Year-end deduction in $ millions. Going over the cap is allowed, just costly. */
-export const overagePenalty = (total: number) => Math.max(0, total - BUDGET_CAP) * OVERAGE_MULTIPLIER;
+/**
+ * Percent of total profit lost at year end: 10 for every full $100M over the
+ * cap. Going over is allowed, just costly.
+ */
+export const penaltyPercent = (total: number) =>
+  Math.min(100, Math.floor(Math.max(0, total - BUDGET_CAP) / PENALTY_STEP) * PENALTY_PERCENT);
 
 /** Why this movie cannot be picked right now, or null if it can. */
 export function blockedReason(state: DraftState, movies: Map<string, Movie>, movie: Movie): string | null {

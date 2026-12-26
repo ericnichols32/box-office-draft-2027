@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import estimates from './data/estimates.json';
 import movieList from './data/movies.json';
 import {
   BUDGET_CAP,
@@ -9,7 +10,7 @@ import {
   makeBomb,
   makePick,
   missingQuarters,
-  overagePenalty,
+  penaltyPercent,
   pickerAt,
   quarterOf,
   rosterOf,
@@ -25,6 +26,21 @@ import { store } from './draft/store';
 const money = (m: number) => (m >= 1000 ? `$${+(m / 1000).toFixed(3)}B` : `$${+m.toFixed(1)}M`);
 const shortDate = (d: string) =>
   new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+// A published budget always wins over our estimate.
+const LISTED = (movieList as Movie[]).map((m): Movie => {
+  const guess = (estimates as Record<string, { budget: number; basis: string } | undefined>)[m.id];
+  return m.budget === null && guess ? { ...m, budget: guess.budget, basis: guess.basis, estimated: true } : m;
+});
+
+function Budget({ movie }: { movie: Movie }) {
+  if (movie.budget === null) return <>No budget</>;
+  return (
+    <span className={movie.estimated ? 'tag estimated' : 'tag listed'}>
+      {money(movie.budget)} {movie.estimated ? 'estimated' : 'listed'}
+    </span>
+  );
+}
 
 function Poster({ movie }: { movie: Movie }) {
   // Wikipedia renames and removes images, so a saved address can go dead.
@@ -78,6 +94,8 @@ function AddMovie({ onAdd }: { onAdd: (movie: Movie) => void }) {
             title: title.trim(),
             releaseDate: date,
             budget: budget ? Number(budget) : null,
+            estimated: true,
+            basis: 'Typed in by hand',
             posterUrl: null,
           });
           setTitle('');
@@ -98,6 +116,7 @@ function Team({ player, state, movies, active }: { player: Player; state: DraftS
   const roster = rosterOf(state, movies, player);
   const total = spent(roster);
   const unknown = roster.filter((m) => m.budget === null).length;
+  const guessed = spent(roster.filter((m) => m.estimated));
   const bomb = state.bombs?.find((b) => b.to === player && b.movieId);
   const bombMovie = bomb?.movieId ? movies.get(bomb.movieId) : undefined;
   const missing = missingQuarters(roster);
@@ -114,7 +133,8 @@ function Team({ player, state, movies, active }: { player: Player; state: DraftS
       </div>
       <div className={total > BUDGET_CAP ? 'spend over' : 'spend'}>
         {money(total)} of {money(BUDGET_CAP)}
-        {total > BUDGET_CAP && ` · penalty ${money(overagePenalty(total))}`}
+        {penaltyPercent(total) > 0 && ` · −${penaltyPercent(total)}% of profit`}
+        {guessed > 0 && <small>{money(guessed)} of that is estimated</small>}
         {unknown > 0 && <small>{unknown} with no budget yet</small>}
       </div>
       <ol>
@@ -122,7 +142,7 @@ function Team({ player, state, movies, active }: { player: Player; state: DraftS
           <li key={m.id}>
             <span>{m.title}</span>
             <small>
-              Q{quarterOf(m)} · {m.budget === null ? '—' : money(m.budget)}
+              Q{quarterOf(m)} · <Budget movie={m} />
             </small>
           </li>
         ))}
@@ -148,7 +168,7 @@ export default function App() {
   useEffect(() => store.subscribe(setState, (e) => setError(e.message)), []);
 
   const movies = useMemo(
-    () => new Map([...(movieList as Movie[]), ...(state?.added ?? [])].map((m) => [m.id, m])),
+    () => new Map([...LISTED, ...(state?.added ?? [])].map((m) => [m.id, m])),
     [state?.added],
   );
 
@@ -240,6 +260,10 @@ export default function App() {
               <option value="date">Release date</option>
             </select>
           </div>
+          <p className="legend">
+            <span className="tag listed">listed</span> is a published budget. <span className="tag estimated">estimated</span> is our best
+            guess and will be replaced when the real figure comes out.
+          </p>
           <section className="movies">
             {shown.map((m) => {
               const reason = drafting ? blockedReason(state, movies, m) : null;
@@ -248,7 +272,7 @@ export default function App() {
                   <Poster movie={m} />
                   <strong>{m.title}</strong>
                   <small>
-                    {shortDate(m.releaseDate)} · {m.budget === null ? 'Budget TBD' : money(m.budget)}
+                    {shortDate(m.releaseDate)} · <Budget movie={m} />
                   </small>
                 </button>
               );
@@ -271,6 +295,9 @@ export default function App() {
         <div className="confirm">
           <span>
             {drafting ? `${picker} drafts` : `${picker} bombs ${bombTurn!.to} with`} <strong>{chosen.title}</strong>
+            <small>
+              <Budget movie={chosen} /> {chosen.basis}
+            </small>
           </span>
           <button className="primary" onClick={confirm}>
             Confirm

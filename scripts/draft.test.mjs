@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   PLAYERS, EMPTY_DRAFT, TOTAL_PICKS, pickerAt, makePick, makeBomb, drawBombs, undo,
-  blockedReason, rosterOf, missingQuarters, overagePenalty,
+  blockedReason, rosterOf, missingQuarters, penaltyPercent,
 } from '../src/draft/logic.ts';
 
 const movies = new Map(
@@ -68,7 +68,6 @@ test('bombs must be undrafted, in turn, and can be undone', () => {
   assert.deepEqual(undo(bombed), s);
 });
 
-test('overage costs 2.5 per million', () => {
-  assert.equal(overagePenalty(1050), 125);
-  assert.equal(overagePenalty(900), 0);
+test('each full $100M over the cap costs 10% of profit', () => {
+  assert.deepEqual([900, 1099, 1100, 1250, 3000].map(penaltyPercent), [0, 0, 10, 20, 100]);
 });

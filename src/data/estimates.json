@@ -1,0 +1,370 @@
+{
+ "avengers-secret-wars": {
+  "budget": 400,
+  "basis": "Avengers: Endgame cost $356M"
+ },
+ "the-lord-of-the-rings-the-hunt-for-gollum": {
+  "budget": 200,
+  "basis": "Our guess: large studio fantasy"
+ },
+ "star-wars-starfighter": {
+  "budget": 200,
+  "basis": "The Mandalorian & Grogu cost $165M"
+ },
+ "the-legend-of-zelda-film": {
+  "budget": 150,
+  "basis": "Our guess: large game adaptation"
+ },
+ "sonic-the-hedgehog-4-film": {
+  "budget": 130,
+  "basis": "Sonic the Hedgehog 3 cost $122M"
+ },
+ "godzilla-x-kong-supernova": {
+  "budget": 150,
+  "basis": "Godzilla x Kong: The New Empire cost $135M"
+ },
+ "man-of-tomorrow-film": {
+  "budget": 225,
+  "basis": "Superman (2025) cost $225M"
+ },
+ "spider-man-beyond-the-spider-verse": {
+  "budget": 150,
+  "basis": "Across the Spider-Verse cost $125M"
+ },
+ "spaceballs-the-new-one": {
+  "budget": 80,
+  "basis": "Our guess: mid-size studio comedy"
+ },
+ "voltron-film": {
+  "budget": 150,
+  "basis": "Our guess: effects-heavy action"
+ },
+ "remain-film": {
+  "budget": 40,
+  "basis": "Our guess: mid-budget drama thriller"
+ },
+ "ice-age-boiling-point": {
+  "budget": 100,
+  "basis": "Ice Age: Collision Course cost $105M"
+ },
+ "shrek-5": {
+  "budget": 150,
+  "basis": "Shrek Forever After cost $135M"
+ },
+ "river-2026-film": {
+  "budget": 5,
+  "basis": "Our guess: small horror"
+ },
+ "the-exorcist-martyrs": {
+  "budget": 35,
+  "basis": "The Exorcist: Believer cost $30M"
+ },
+ "the-mummy-book-of-the-dead": {
+  "budget": 80,
+  "basis": "Our guess: studio adventure sequel"
+ },
+ "gatto-film": {
+  "budget": 175,
+  "basis": "Our guess: Pixar animation"
+ },
+ "lords-of-war": {
+  "budget": 40,
+  "basis": "Our guess: independent action drama"
+ },
+ "the-nightingale-2027-film": {
+  "budget": 70,
+  "basis": "Our guess: studio period drama"
+ },
+ "children-of-blood-and-bone-film": {
+  "budget": 140,
+  "basis": "Our guess: large studio fantasy"
+ },
+ "not-alone-film": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget genre film"
+ },
+ "the-comeback-king": {
+  "budget": 60,
+  "basis": "Our guess: star comedy"
+ },
+ "frozen-3": {
+  "budget": 175,
+  "basis": "Frozen 2 cost $150M"
+ },
+ "day-drinker": {
+  "budget": 60,
+  "basis": "Our guess: mid-size star thriller"
+ },
+ "the-thomas-crown-affair-2027-film": {
+  "budget": 100,
+  "basis": "Our guess: star-driven heist film"
+ },
+ "how-to-train-your-dragon-2-2027-film": {
+  "budget": 170,
+  "basis": "How to Train Your Dragon (2025) cost $150M"
+ },
+ "the-beekeeper-2": {
+  "budget": 60,
+  "basis": "The Beekeeper cost $40M"
+ },
+ "wife-dog": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget thriller"
+ },
+ "the-great-beyond-film": {
+  "budget": 80,
+  "basis": "Our guess: original studio sci-fi"
+ },
+ "possession-2027-film": {
+  "budget": 15,
+  "basis": "Our guess: studio horror"
+ },
+ "the-liberation-film": {
+  "budget": 10,
+  "basis": "Our guess: independent thriller"
+ },
+ "a-quiet-place-part-iii": {
+  "budget": 70,
+  "basis": "A Quiet Place: Day One cost $67M"
+ },
+ "the-housemaid-s-secret": {
+  "budget": 45,
+  "basis": "The Housemaid cost $35M"
+ },
+ "a-minecraft-movie-squared": {
+  "budget": 170,
+  "basis": "A Minecraft Movie cost $150M"
+ },
+ "cocomelon-the-movie": {
+  "budget": 50,
+  "basis": "Our guess: mid-size animation"
+ },
+ "k-pop-the-debut": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget music film"
+ },
+ "the-families-stone": {
+  "budget": 30,
+  "basis": "Our guess: ensemble comedy sequel"
+ },
+ "pendulum-2027-film": {
+  "budget": 8,
+  "basis": "Our guess: small horror"
+ },
+ "f-a-s-t-film": {
+  "budget": 60,
+  "basis": "Our guess: mid-size action"
+ },
+ "alone-at-dawn": {
+  "budget": 80,
+  "basis": "Our guess: war drama"
+ },
+ "jason-film": {
+  "budget": 25,
+  "basis": "Our guess: franchise horror"
+ },
+ "the-third-parent": {
+  "budget": 10,
+  "basis": "Our guess: small horror"
+ },
+ "naughty-2027-film": {
+  "budget": 25,
+  "basis": "Our guess: mid-budget comedy"
+ },
+ "the-rescue-2027-film": {
+  "budget": 20,
+  "basis": "Our guess: smaller studio film"
+ },
+ "jason-statham-stole-my-bike": {
+  "budget": 50,
+  "basis": "Our guess: action comedy"
+ },
+ "lizard-music": {
+  "budget": 30,
+  "basis": "Our guess: family film"
+ },
+ "red-white-royal-wedding": {
+  "budget": 30,
+  "basis": "Our guess: sequel to a streaming romance"
+ },
+ "untitled-ocean-s-eleven-prequel": {
+  "budget": 120,
+  "basis": "Our guess: star ensemble heist"
+ },
+ "the-revenge-of-la-llorona": {
+  "budget": 15,
+  "basis": "The Curse of La Llorona cost $9M"
+ },
+ "road-house-2-2027-film": {
+  "budget": 85,
+  "basis": "Road House (2024) cost $85M"
+ },
+ "the-conjuring-first-communion": {
+  "budget": 55,
+  "basis": "The Conjuring: Last Rites cost $55M"
+ },
+ "the-young-people": {
+  "budget": 15,
+  "basis": "Our guess: smaller genre film"
+ },
+ "bad-fairies": {
+  "budget": 100,
+  "basis": "Our guess: studio animation"
+ },
+ "the-comebacker": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget drama"
+ },
+ "kar-shi-film": {
+  "budget": 10,
+  "basis": "Our guess: small genre film"
+ },
+ "paranormal-activity-2027-film": {
+  "budget": 10,
+  "basis": "Our guess: found-footage horror"
+ },
+ "skeletons-2027-film": {
+  "budget": 20,
+  "basis": "Our guess: smaller studio film"
+ },
+ "john-rambo-2027-film": {
+  "budget": 50,
+  "basis": "Rambo: Last Blood cost $50M"
+ },
+ "maserati-the-brothers": {
+  "budget": 60,
+  "basis": "Our guess: period drama"
+ },
+ "snoop-film": {
+  "budget": 50,
+  "basis": "Our guess: music biopic"
+ },
+ "untitled-daniels-film": {
+  "budget": 100,
+  "basis": "Our guess: original film from a major studio"
+ },
+ "cliffhanger-2027-film": {
+  "budget": 70,
+  "basis": "Our guess: mid-size action remake"
+ },
+ "the-hole-2027-film": {
+  "budget": 20,
+  "basis": "Our guess: smaller thriller"
+ },
+ "greyhound-2": {
+  "budget": 70,
+  "basis": "Greyhound cost $50.3M"
+ },
+ "shiver-2027-film": {
+  "budget": 25,
+  "basis": "Our guess: shark thriller"
+ },
+ "imposters-film": {
+  "budget": 10,
+  "basis": "Our guess: small thriller"
+ },
+ "a-place-in-hell": {
+  "budget": 25,
+  "basis": "Our guess: mid-budget thriller"
+ },
+ "untitled-teenage-mutant-ninja-turtles-mutant-mayhem-sequel": {
+  "budget": 75,
+  "basis": "Mutant Mayhem cost $70M"
+ },
+ "air-bud-returns": {
+  "budget": 10,
+  "basis": "Our guess: small family film"
+ },
+ "bad-lieutenant-tokyo": {
+  "budget": 20,
+  "basis": "Our guess: independent crime film"
+ },
+ "one-second-after-film": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget thriller"
+ },
+ "drag-2026-film": {
+  "budget": 5,
+  "basis": "Our guess: small horror"
+ },
+ "subversion-film": {
+  "budget": 40,
+  "basis": "Our guess: mid-budget thriller"
+ },
+ "beach-read-film": {
+  "budget": 35,
+  "basis": "Our guess: studio romance"
+ },
+ "babies-2026-film": {
+  "budget": 10,
+  "basis": "Our guess: small independent film"
+ },
+ "family-movie": {
+  "budget": 10,
+  "basis": "Our guess: small independent film"
+ },
+ "seasons-2027-film": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget drama"
+ },
+ "the-summer-i-turned-pretty-the-movie": {
+  "budget": 40,
+  "basis": "Our guess: romance film"
+ },
+ "crawl-2": {
+  "budget": 20,
+  "basis": "Crawl cost $13.5M"
+ },
+ "they-know": {
+  "budget": 10,
+  "basis": "Our guess: small horror"
+ },
+ "billy-knight-film": {
+  "budget": 10,
+  "basis": "Our guess: small independent film"
+ },
+ "kristallnacht-film": {
+  "budget": 20,
+  "basis": "Our guess: independent drama"
+ },
+ "hurricanna": {
+  "budget": 8,
+  "basis": "Our guess: small biopic"
+ },
+ "visitation-film": {
+  "budget": 8,
+  "basis": "Our guess: small horror"
+ },
+ "the-surgeon-film": {
+  "budget": 15,
+  "basis": "Our guess: small thriller"
+ },
+ "wind-of-change-2027-film": {
+  "budget": 30,
+  "basis": "Our guess: mid-budget drama"
+ },
+ "the-mark-2027-film": {
+  "budget": 10,
+  "basis": "Our guess: small thriller"
+ },
+ "get-lite": {
+  "budget": 20,
+  "basis": "Our guess: dance film"
+ },
+ "lice-film": {
+  "budget": 5,
+  "basis": "Our guess: small horror"
+ },
+ "chasing-summer-film": {
+  "budget": 5,
+  "basis": "Our guess: small independent film"
+ },
+ "basic-2026-film": {
+  "budget": 5,
+  "basis": "Our guess: small independent film"
+ },
+ "american-dollhouse": {
+  "budget": 2,
+  "basis": "Our guess: very small horror"
+ }
+}
