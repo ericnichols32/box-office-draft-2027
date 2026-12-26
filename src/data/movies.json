@@ -778,28 +778,10 @@
   "manual": true
  },
  {
-  "id": "riddick-furya",
-  "title": "Riddick: Furya",
-  "article": null,
-  "releaseDate": "",
-  "budget": null,
-  "posterUrl": null,
-  "manual": true
- },
- {
   "id": "the-riders",
   "title": "The Riders",
   "article": "The Riders (film)",
-  "releaseDate": "",
-  "budget": null,
-  "posterUrl": null,
-  "manual": true
- },
- {
-  "id": "jack-of-spades",
-  "title": "Jack of Spades",
-  "article": "Jack of Spades (2027 film)",
-  "releaseDate": "",
+  "releaseDate": "2027-12-30",
   "budget": null,
   "posterUrl": null,
   "manual": true
