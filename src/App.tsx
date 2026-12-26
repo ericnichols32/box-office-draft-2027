@@ -192,6 +192,8 @@ interface TeamProps {
   sort: SortKey;
   /** Set only while this player may drop a movie. */
   onDrop?: (movie: Movie) => void;
+  /** A line under the budget. */
+  note?: string;
 }
 
 interface RowProps {
@@ -302,9 +304,8 @@ function Missed({ movies, posters }: { movies: Movie[]; posters: Record<string, 
   );
 }
 
-function Team({ player, state, movies, posters, active, leading, compact, sort, onDrop }: TeamProps) {
+function Team({ player, state, movies, posters, active, leading, compact, sort, onDrop, note }: TeamProps) {
   const score = teamScore(state, movies, player);
-  const guessed = score.roster.reduce((sum, m) => sum + (m.estimated ? (m.budget ?? 0) : 0), 0);
   const missing = missingQuarters(score.roster);
   const value = (m: Movie) => (sort === 'budget' ? m.budget : sort === 'gross' ? m.gross : profitOf(m)) ?? -Infinity;
   const rows = [...score.rows].sort((a, b) =>
@@ -338,7 +339,7 @@ function Team({ player, state, movies, posters, active, leading, compact, sort, 
           {score.percent > 0 && ` · −${score.percent}% of profit`}
           {score.penalty > 0 && ` (${signed(-score.penalty)})`}
           {score.bonus > 0 && <small>includes {money(score.bonus)} in prediction bonuses</small>}
-          {guessed > 0 && <small>{money(guessed)} of that is estimated</small>}
+          {note && <small>{note}</small>}
         </div>
       </div>
 
@@ -473,11 +474,6 @@ export default function App() {
                 </button>
               ))}
             </div>
-            {name && (
-              <small>
-                {mockIds.length} of {ROUNDS} picked. Only you can see this team, and it does not count.
-              </small>
-            )}
           </section>
           {name && (
             <section className="columns compact mock">
@@ -490,6 +486,7 @@ export default function App() {
                 leading={false}
                 compact
                 sort="release"
+                note={`${mockIds.length} of ${ROUNDS} picked`}
                 onDrop={(dropped) => setTeam(mockIds.filter((id) => id !== dropped.id))}
               />
             </section>
