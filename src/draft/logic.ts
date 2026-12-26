@@ -6,8 +6,7 @@ export type Player = (typeof PLAYERS)[number];
 export const ROUNDS = 10;
 export const TOTAL_PICKS = ROUNDS * PLAYERS.length;
 export const BUDGET_CAP = 1000; // $ millions
-export const PENALTY_STEP = 100; // $ millions over the cap
-export const PENALTY_PERCENT = 10; // of total profit, per full step
+export const PENALTY_STEP = 10; // $ millions over the cap; each full step costs 1% of total profit
 
 export interface Movie {
   id: string;
@@ -57,11 +56,11 @@ export function missingQuarters(roster: Movie[]): number[] {
 export const spent = (roster: Movie[]) => roster.reduce((sum, m) => sum + (m.budget ?? 0), 0);
 
 /**
- * Percent of total profit lost at year end: 10 for every full $100M over the
+ * Percent of total profit lost at year end: 1 for every full $10M over the
  * cap. Going over is allowed, just costly.
  */
 export const penaltyPercent = (total: number) =>
-  Math.min(100, Math.floor(Math.max(0, total - BUDGET_CAP) / PENALTY_STEP) * PENALTY_PERCENT);
+  Math.min(100, Math.floor(Math.max(0, total - BUDGET_CAP) / PENALTY_STEP));
 
 /** Why this movie cannot be picked right now, or null if it can. */
 export function blockedReason(state: DraftState, movies: Map<string, Movie>, movie: Movie): string | null {

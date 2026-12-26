@@ -68,6 +68,6 @@ test('bombs must be undrafted, in turn, and can be undone', () => {
   assert.deepEqual(undo(bombed), s);
 });
 
-test('each full $100M over the cap costs 10% of profit', () => {
-  assert.deepEqual([900, 1099, 1100, 1250, 3000].map(penaltyPercent), [0, 0, 10, 20, 100]);
+test('each full $10M over the cap costs 1% of profit', () => {
+  assert.deepEqual([900, 1009, 1010, 1050, 1100, 3000].map(penaltyPercent), [0, 0, 1, 5, 10, 100]);
 });

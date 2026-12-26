@@ -52,6 +52,52 @@ function Poster({ movie }: { movie: Movie }) {
   );
 }
 
+/** Shrinks a chosen picture to poster size so it is small enough to share. */
+async function shrink(file: File): Promise<string> {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 300 / image.width, 450 / image.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.82);
+}
+
+function PosterTools({ movie, uploaded }: { movie: Movie; uploaded: boolean }) {
+  const save = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      await store.setPoster(movie.id, await shrink(file));
+    } catch {
+      window.alert('That picture could not be saved. Try a JPG or PNG.');
+    }
+  };
+  return (
+    <div className="poster-tools">
+      <label title="Upload a poster">
+        ✎
+        <input
+          type="file"
+          accept="image/*"
+          aria-label={`Upload a poster for ${movie.title}`}
+          onChange={(e) => {
+            void save(e.target.files?.[0]);
+            e.target.value = '';
+          }}
+        />
+      </label>
+      {uploaded && (
+        <button
+          title="Remove the uploaded poster"
+          onClick={() => window.confirm(`Remove the uploaded poster for ${movie.title}?`) && void store.setPoster(movie.id, null)}
+        >
+          ✕
+        </button>
+      )}
+    </div>
+  );
+}
+
 function OrderSetup({ onStart }: { onStart: (order: Player[]) => void }) {
   const [order, setOrder] = useState<Player[]>([]);
   return (
@@ -165,7 +211,10 @@ export default function App() {
   const [sort, setSort] = useState<'popular' | 'date'>('popular');
   const [choice, setChoice] = useState<string | null>(null);
 
+  const [posters, setPosters] = useState<Record<string, string>>({});
+
   useEffect(() => store.subscribe(setState, (e) => setError(e.message)), []);
+  useEffect(() => store.subscribePosters(setPosters, (e) => setError(e.message)), []);
 
   const movies = useMemo(
     () => new Map([...LISTED, ...(state?.added ?? [])].map((m) => [m.id, m])),
@@ -268,13 +317,16 @@ export default function App() {
             {shown.map((m) => {
               const reason = drafting ? blockedReason(state, movies, m) : null;
               return (
-                <button key={m.id} className="movie" disabled={!picker || !!reason} title={reason ?? ''} onClick={() => setChoice(m.id)}>
-                  <Poster movie={m} />
+                <div key={m.id} className="card">
+                <PosterTools movie={m} uploaded={m.id in posters} />
+                <button className="movie" disabled={!picker || !!reason} title={reason ?? ''} onClick={() => setChoice(m.id)}>
+                  <Poster key={posters[m.id] ?? m.posterUrl} movie={posters[m.id] ? { ...m, posterUrl: posters[m.id] } : m} />
                   <strong>{m.title}</strong>
                   <small>
                     {shortDate(m.releaseDate)} · <Budget movie={m} />
                   </small>
                 </button>
+                </div>
               );
             })}
           </section>
