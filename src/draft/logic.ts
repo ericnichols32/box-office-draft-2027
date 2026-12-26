@@ -32,6 +32,7 @@ export interface DraftState {
   picks: string[]; // movie ids, in pick order
   bombs: Bomb[] | null; // in bombing order
   added: Movie[]; // titles typed in by hand
+  predictions?: import('./bonuses').Predictions;
 }
 
 export const EMPTY_DRAFT: DraftState = { order: null, picks: [], bombs: null, added: [] };

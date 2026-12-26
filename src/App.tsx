@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Bonuses } from './Bonuses';
 import estimates from './data/estimates.json';
 import figures from './data/figures.json';
 import movieList from './data/movies.json';
@@ -311,6 +312,7 @@ function Team({ player, state, movies, posters, active, leading, compact, sort }
           {money(score.budget)} of {money(BUDGET_CAP)} budget
           {score.percent > 0 && ` · −${score.percent}% of profit`}
           {score.penalty > 0 && ` (${signed(-score.penalty)})`}
+          {score.bonus > 0 && <small>includes {money(score.bonus)} in prediction bonuses</small>}
           {guessed > 0 && <small>{money(guessed)} of that is estimated</small>}
         </div>
       </div>
@@ -459,6 +461,8 @@ export default function App() {
           </section>
         </>
       )}
+
+      {order && !picker && <Bonuses state={state} movies={movies} save={save} />}
 
       {order && !picker && <Missed movies={missedMovies(state, movies)} posters={posters} />}
 

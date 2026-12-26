@@ -1,4 +1,5 @@
 // Season scoring, with no UI in it so it can be tested alone.
+import { bonusFor } from './bonuses.ts';
 import { penaltyPercent, rosterOf, spent, taken, type DraftState, type Movie, type Player } from './logic.ts';
 
 export interface Estimate { budget: number; basis: string }
@@ -47,9 +48,11 @@ export function teamScore(state: DraftState, movies: Map<string, Movie>, player:
   const gross = rows.reduce((sum, r) => sum + (r.movie.gross ?? 0), 0);
   const profit = rows.reduce((sum, r) => sum + (profitOf(r.movie) ?? 0), 0);
   const percent = penaltyPercent(budget);
+  const bonus = bonusFor(state, movies, player);
+  const earned = profit + bonus;
   // A percentage of a loss would reward overspending, so it applies to gains only.
-  const penalty = profit > 0 ? (profit * percent) / 100 : 0;
-  return { roster, rows, budget, gross, profit, percent, penalty, total: profit - penalty };
+  const penalty = earned > 0 ? (earned * percent) / 100 : 0;
+  return { roster, rows, budget, gross, profit, bonus, percent, penalty, total: earned - penalty };
 }
 
 /** The ten most profitable movies nobody drafted or bombed with. Winners only. */

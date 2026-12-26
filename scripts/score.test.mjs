@@ -30,3 +30,17 @@ test('no score until both figures exist, or after a push to 2028', () => {
   assert.equal(profitOf(movie('a', 10, null)), null);
   assert.equal(profitOf({ ...movie('a', 10, 100), releaseDate: '2028-02-18' }), null);
 });
+
+test('bonus goes to everyone with the top guess, only once final, then is penalised', async () => {
+  const { bonusFor, leaders, CATEGORIES } = await import('../src/draft/bonuses.ts');
+  const movies = new Map([['a', movie('a', 10, 500)], ['b', movie('b', 10, 100)]]);
+  const picks = { overall: { Nichols: 'A', Evan: ' a ', Ryan: 'b', Strange: 'Unlisted' } };
+  const open = { ...EMPTY_DRAFT, predictions: { picks, gross: {}, final: ['overall'], locked: true } };
+  assert.deepEqual(leaders(open.predictions, CATEGORIES[0], movies), []);
+  const state = { ...open, predictions: { ...open.predictions, gross: { overall: { unlisted: 200 } } } };
+  assert.equal(bonusFor(state, movies, 'Nichols'), 100);
+  assert.equal(bonusFor(state, movies, 'Evan'), 100);
+  assert.equal(bonusFor(state, movies, 'Ryan'), 0);
+  assert.equal(bonusFor({ ...state, predictions: { ...state.predictions, final: [] } }, movies, 'Evan'), 0);
+  assert.equal(teamScore({ ...state, order: [...PLAYERS] }, movies, 'Evan').total, 100);
+});

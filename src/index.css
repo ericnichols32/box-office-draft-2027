@@ -602,3 +602,174 @@ h2 { font-size: 20px; }
 .tag.entered { border: 1px solid var(--gold); }
 .movie-poster-col .bomb-emoji { left: auto; right: -14px; top: -8px; transform: none; z-index: 1; font-size: 28px; filter: drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 6px rgba(245, 200, 66, 0.6)); }
 .compact .movie-poster-col .bomb-emoji { right: -9px; top: -7px; font-size: 20px; }
+
+/* ── Bonus Section ── */
+.bonus-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+
+.bonus-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.bonus-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: background 0.15s;
+}
+
+.bonus-card:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.bonus-card.winner-both {
+  border-color: rgba(245, 200, 66, 0.3);
+  background: rgba(245, 200, 66, 0.04);
+}
+
+.bonus-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 12px;
+}
+
+.bonus-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.bonus-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.bonus-row.pick-winner {
+  background: rgba(245, 200, 66, 0.1);
+}
+
+.bt-player {
+  font-weight: 700;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.bt-pick {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.bt-gross-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* Inline gross cell in bonus section */
+.bonus-gross-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bonus-pencil {
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.bonus-gross-cell:hover .bonus-pencil {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.bonus-gross-input {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 2px 5px;
+  width: 72px;
+  outline: none;
+  text-align: center;
+}
+
+.pick-win-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.gross-winning {
+  color: var(--green) !important;
+}
+
+.gross-losing {
+  color: var(--red) !important;
+}
+
+.bonus-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  color: var(--muted);
+}
+
+.status-gross-winner {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.status-winner-eric,
+.status-winner-evan {
+  color: var(--green);
+}
+
+.status-split {
+  color: var(--gold);
+}
+
+.bonus-section { margin-bottom: 24px; }
+.bonus-row { grid-template-columns: 62px 1fr auto; }
+.bt-input { min-width: 0; width: 100%; font-size: 12px; padding: 5px 8px; background: var(--bg); }
+.bonus-gross, .bonus-final { background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--text-dim); cursor: pointer; text-decoration: underline dotted; }
+.bonus-status { display: flex; justify-content: space-between; gap: 8px; }
+.bonus-final { text-transform: none; letter-spacing: 0; }
+.bonus-lock { margin-top: 16px; text-align: center; }
