@@ -586,7 +586,7 @@ export default function App() {
               const reason = practising ? mockBlocked(m) : drafting ? blockedReason(state, movies, m) : null;
               return (
                 <div key={m.id} className="card">
-                <PosterTools movie={m} uploaded={m.id in posters} />
+                {!practising && <PosterTools movie={m} uploaded={m.id in posters} />}
                 <button className="movie" disabled={(!picker && !practising) || !!reason} title={reason ?? ''} onClick={() => (practising ? setTeam([...mockIds, m.id]) : setChoice(m.id))}>
                   <Poster key={posters[m.id] ?? m.posterUrl} movie={posters[m.id] ? { ...m, posterUrl: posters[m.id] } : m} />
                   <strong>{m.title}</strong>
