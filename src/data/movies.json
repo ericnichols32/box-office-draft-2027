@@ -88,6 +88,15 @@
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Anything_but_Ghosts_poster.jpeg"
  },
  {
+  "id": "narnia-the-magician-s-nephew",
+  "title": "Narnia: The Magician's Nephew",
+  "article": "Narnia: The Magician's Nephew",
+  "releaseDate": "2027-02-12",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/25/Narnia_The_Magician%27s_Nephew_film.jpg",
+  "manual": true
+ },
+ {
   "id": "remain-film",
   "title": "Remain",
   "article": "Remain (film)",
@@ -102,6 +111,15 @@
   "releaseDate": "2027-02-05",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png"
+ },
+ {
+  "id": "the-simpsons-vs-the-future-the-movie",
+  "title": "The Simpsons vs. the Future: The Movie",
+  "article": "The Simpsons vs. the Future: The Movie",
+  "releaseDate": "2027-09-03",
+  "budget": null,
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/The_New_Simpsons_Movie_Poster.jpg",
+  "manual": true
  },
  {
   "id": "shrek-5",
@@ -167,6 +185,15 @@
   "releaseDate": "2027-03-19",
   "budget": null,
   "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/83/The_Nightingale_%282027%29_poster.jpg"
+ },
+ {
+  "id": "what-happens-at-night",
+  "title": "What Happens at Night",
+  "article": "What Happens at Night",
+  "releaseDate": "",
+  "budget": null,
+  "posterUrl": null,
+  "manual": true
  },
  {
   "id": "children-of-blood-and-bone-film",

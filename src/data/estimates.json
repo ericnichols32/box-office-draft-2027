@@ -362,5 +362,17 @@
  "the-riders": {
   "budget": 40,
   "basis": "Own guess"
+ },
+ "narnia-the-magician-s-nephew": {
+  "budget": 200,
+  "basis": "Low end of the reported $200-250M"
+ },
+ "the-simpsons-vs-the-future-the-movie": {
+  "budget": 100,
+  "basis": "Own guess"
+ },
+ "what-happens-at-night": {
+  "budget": 150,
+  "basis": "Own guess"
  }
 }
