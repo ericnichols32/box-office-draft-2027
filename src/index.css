@@ -27,7 +27,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .reset { margin-top: 24px; color: var(--bad); }
 .confirm { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 14px; background: var(--card); border-top: 2px solid var(--accent); }
 .tag { border-radius: 4px; padding: 0 4px; white-space: nowrap; }
-.tag.listed { border: 1px solid var(--good); color: var(--good); }
+.tag.listed { border: 1px solid var(--dim); }
 .tag.estimated { border: 1px dashed var(--dim); }
 .legend { color: var(--dim); font-size: 13px; margin: 10px 0 0; }
 .card { position: relative; display: flex; }
@@ -498,7 +498,6 @@ h2 { font-size: 20px; }
 .movie-poster-wrap .poster { width: 100%; height: 100%; object-fit: cover; border-radius: 0; aspect-ratio: auto; }
 .movie-poster-wrap .poster.placeholder { font-size: 0; padding: 0; }
 .movie-stat .tag { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-dim); padding: 0 3px; margin-top: 2px; }
-.movie-stat .tag.listed { color: var(--green); }
 .chip { align-self: center; margin-top: 8px; }
 .app-footer { margin-bottom: 70px; }
 .columns:not(.compact) .movie-info { text-align: center; }
