@@ -158,45 +158,129 @@ function AddMovie({ onAdd }: { onAdd: (movie: Movie) => void }) {
   );
 }
 
-function Team({ player, state, movies, active }: { player: Player; state: DraftState; movies: Map<string, Movie>; active: boolean }) {
+type SortKey = 'release' | 'budget';
+
+interface TeamProps {
+  player: Player;
+  state: DraftState;
+  movies: Map<string, Movie>;
+  posters: Record<string, string>;
+  active: boolean;
+  /** Narrow cards while picking; the full season layout once the draft is over. */
+  compact: boolean;
+  sort: SortKey;
+}
+
+function Row({ movie, poster, from, compact }: { movie: Movie; poster: string | undefined; from?: Player; compact: boolean }) {
+  return (
+    <div className="movie-row">
+      <div className="movie-poster-col">
+        <div className="movie-poster-wrap">
+          <Poster key={poster ?? movie.posterUrl} movie={poster ? { ...movie, posterUrl: poster } : movie} />
+        </div>
+        {from && <span className="bomb-emoji">💣</span>}
+      </div>
+      <div className="movie-info">
+        <div className="movie-title">{movie.title}</div>
+        <div className="movie-date">
+          {shortDate(movie.releaseDate)}
+          {from && ` · from ${from}`}
+          {compact && (
+            <>
+              {' · '}
+              <Budget movie={movie} />
+            </>
+          )}
+        </div>
+      </div>
+      {!compact && (
+        <div className="movie-figures">
+          <div className="movie-stat">
+            <span className="stat-label">Budget</span>
+            <span className="stat-value">{movie.budget === null ? '—' : money(movie.budget)}</span>
+            {movie.budget !== null && (
+              <span className={movie.estimated ? 'tag estimated' : 'tag listed'}>{movie.estimated ? 'estimated' : 'listed'}</span>
+            )}
+          </div>
+          <div className="movie-stat">
+            <span className="stat-label">Gross</span>
+            <span className="stat-value">—</span>
+          </div>
+          <div className="movie-stat">
+            <span className="stat-label">Profit</span>
+            <span className="stat-value">—</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Team({ player, state, movies, posters, active, compact, sort }: TeamProps) {
   const roster = rosterOf(state, movies, player);
   const total = spent(roster);
-  const unknown = roster.filter((m) => m.budget === null).length;
   const guessed = spent(roster.filter((m) => m.estimated));
   const bomb = state.bombs?.find((b) => b.to === player && b.movieId);
   const bombMovie = bomb?.movieId ? movies.get(bomb.movieId) : undefined;
   const missing = missingQuarters(roster);
+
+  const rows = [...roster.map((movie) => ({ movie, from: undefined as Player | undefined }))];
+  if (bombMovie) rows.push({ movie: bombMovie, from: bomb!.from });
+  rows.sort((a, b) =>
+    sort === 'budget'
+      ? (b.movie.budget ?? 0) - (a.movie.budget ?? 0)
+      : a.movie.releaseDate.localeCompare(b.movie.releaseDate),
+  );
+  const released = rows.filter((r) => new Date(`${r.movie.releaseDate}T00:00:00`) <= new Date()).length;
+
   return (
-    <div className={`team ${active ? 'active' : ''}`}>
-      <h3>{player}</h3>
-      <div className="chips">
-        {[1, 2, 3, 4].map((q) => (
-          <span key={q} className={`chip ${missing.includes(q) ? '' : 'done'}`}>
-            Q{q}
-            {missing.includes(q) ? '' : ' ✓'}
-          </span>
+    <div className={`player-column ${active ? 'leading' : ''}`}>
+      <div className="player-header">
+        <h2 className="player-name">{player}</h2>
+        {!compact && <div className="player-total">$0M</div>}
+        <div className="player-capsules">
+          {!compact && (
+            <span className="player-released-capsule">
+              {released}/{rows.length} released
+            </span>
+          )}
+          {[1, 2, 3, 4].map((q) => (
+            <span key={q} className={`chip ${missing.includes(q) ? '' : 'done'}`}>
+              Q{q}
+              {missing.includes(q) ? '' : ' ✓'}
+            </span>
+          ))}
+        </div>
+        <div className={total > BUDGET_CAP ? 'spend over' : 'spend'}>
+          {money(total)} of {money(BUDGET_CAP)} budget
+          {penaltyPercent(total) > 0 && ` · −${penaltyPercent(total)}% of profit`}
+          {guessed > 0 && <small>{money(guessed)} of that is estimated</small>}
+        </div>
+      </div>
+
+      <div className="movies-list">
+        {rows.map((r) => (
+          <Row key={r.movie.id} movie={r.movie} poster={posters[r.movie.id]} from={r.from} compact={compact} />
         ))}
       </div>
-      <div className={total > BUDGET_CAP ? 'spend over' : 'spend'}>
-        {money(total)} of {money(BUDGET_CAP)}
-        {penaltyPercent(total) > 0 && ` · −${penaltyPercent(total)}% of profit`}
-        {guessed > 0 && <small>{money(guessed)} of that is estimated</small>}
-        {unknown > 0 && <small>{unknown} with no budget yet</small>}
-      </div>
-      <ol>
-        {roster.map((m) => (
-          <li key={m.id}>
-            <span>{m.title}</span>
-            <small>
-              Q{quarterOf(m)} · <Budget movie={m} />
-            </small>
-          </li>
-        ))}
-      </ol>
-      {bombMovie && (
-        <div className="bomb">
-          💣 {bombMovie.title}
-          <small>from {bomb!.from}</small>
+
+      {!compact && (
+        <div className="column-totals">
+          <span className="column-totals-label">Totals</span>
+          <div className="movie-figures">
+            <div className="movie-stat">
+              <span className="stat-label">Budget</span>
+              <span className="stat-value">{money(total)}</span>
+            </div>
+            <div className="movie-stat">
+              <span className="stat-label">Gross</span>
+              <span className="stat-value">—</span>
+            </div>
+            <div className="movie-stat">
+              <span className="stat-label">Profit</span>
+              <span className="stat-value">—</span>
+            </div>
+          </div>
         </div>
       )}
     </div>
@@ -210,6 +294,7 @@ export default function App() {
   const [quarter, setQuarter] = useState(0);
   const [sort, setSort] = useState<'popular' | 'date'>('popular');
   const [choice, setChoice] = useState<string | null>(null);
+  const [teamSort, setTeamSort] = useState<SortKey>('release');
 
   const [posters, setPosters] = useState<Record<string, string>>({});
 
@@ -249,11 +334,16 @@ export default function App() {
   };
 
   return (
+    <>
+    <header className="app-header">
+      <div className="header-content">
+        <div className="header-subtitle">2027 Season</div>
+        <h1 className="header-title">Box Office Draft</h1>
+        <div className="header-tagline">{PLAYERS.join(' vs ')} — May the best picks win</div>
+      </div>
+    </header>
     <main>
-      <header>
-        <h1>Box Office Draft 2027</h1>
-        {!store.shared && <p className="warning">Practice mode: picks are saved in this browser only.</p>}
-      </header>
+      {!store.shared && <p className="warning">Practice mode: picks are saved in this browser only.</p>}
 
       {!order && <OrderSetup onStart={(o) => save((s) => (s.order ? s : { ...s, order: o }))} />}
 
@@ -285,11 +375,21 @@ export default function App() {
       )}
 
       {order && (
-        <section className="teams">
-          {order.map((p) => (
-            <Team key={p} player={p} state={state} movies={movies} active={p === picker} />
-          ))}
-        </section>
+        <>
+          <div className="sort-bar" role="group" aria-label="Sort picks by">
+            <span className="sort-bar-label">Sort by</span>
+            {(['release', 'budget'] as const).map((key) => (
+              <button key={key} className={`sort-option ${teamSort === key ? 'active' : ''}`} onClick={() => setTeamSort(key)}>
+                {key === 'release' ? 'Release Date' : 'Budget'}
+              </button>
+            ))}
+          </div>
+          <section className={picker ? 'columns compact' : 'columns'}>
+            {order.map((p) => (
+              <Team key={p} player={p} state={state} movies={movies} posters={posters} active={p === picker} compact={!!picker} sort={teamSort} />
+            ))}
+          </section>
+        </>
       )}
 
       {(!order || picker) && (
@@ -358,5 +458,10 @@ export default function App() {
         </div>
       )}
     </main>
+    <footer className="app-footer">
+      Profit = Worldwide Gross − (2.5 × Production Budget) | Prediction Bonuses worth $100M each | Every $10M over $1B costs 1% of
+      profit | Posters via Wikipedia
+    </footer>
+    </>
   );
 }
