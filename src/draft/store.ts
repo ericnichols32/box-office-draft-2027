@@ -3,7 +3,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously } from 'firebase/auth';
 import { collection, deleteDoc, deleteField, doc, getFirestore, onSnapshot, runTransaction, setDoc } from 'firebase/firestore';
-import { EMPTY_DRAFT, type DraftState } from './logic';
+import { EMPTY_DRAFT, withCurrentNames, type DraftState } from './logic';
 import type { Entered } from './score';
 
 /** Things players add by hand. Kept apart from the draft, so a reset keeps them. */
@@ -77,7 +77,7 @@ function firebaseStore(): Store {
       let cancelled = false;
       ready.then(() => {
         if (cancelled) return;
-        stop = onSnapshot(ref, (snap) => next({ ...EMPTY_DRAFT, ...(snap.data() as Partial<DraftState>) }), fail);
+        stop = onSnapshot(ref, (snap) => next(withCurrentNames({ ...EMPTY_DRAFT, ...(snap.data() as Partial<DraftState>) })), fail);
       }, fail);
       return () => {
         cancelled = true;
@@ -87,7 +87,7 @@ function firebaseStore(): Store {
     async update(change) {
       await ready;
       await runTransaction(ref.firestore, async (tx) => {
-        const current = { ...EMPTY_DRAFT, ...((await tx.get(ref)).data() as Partial<DraftState>) };
+        const current = withCurrentNames({ ...EMPTY_DRAFT, ...((await tx.get(ref)).data() as Partial<DraftState>) });
         const next = change(current);
         if (next !== current) tx.set(ref, next);
       });
@@ -99,7 +99,7 @@ function localStore(): Store {
   const KEY = 'draft2027';
   const read = (): DraftState => {
     try {
-      return { ...EMPTY_DRAFT, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+      return withCurrentNames({ ...EMPTY_DRAFT, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') });
     } catch {
       return EMPTY_DRAFT;
     }

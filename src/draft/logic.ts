@@ -1,6 +1,6 @@
 // The draft rules, with no UI or database in them so they can be tested alone.
 
-export const PLAYERS = ['Eric Nichols', 'Evan', 'Ryan', 'Eric Strange'] as const;
+export const PLAYERS = ['Nichols', 'Evan', 'Ryan', 'Strange'] as const;
 export type Player = (typeof PLAYERS)[number];
 
 export const ROUNDS = 10;
@@ -35,6 +35,16 @@ export interface DraftState {
 }
 
 export const EMPTY_DRAFT: DraftState = { order: null, picks: [], bombs: null, added: [] };
+
+const OLD_NAMES: Record<string, Player> = { 'Eric Nichols': 'Nichols', 'Eric Strange': 'Strange' };
+const rename = (name: string) => OLD_NAMES[name] ?? (name as Player);
+
+/** A draft saved before two players were renamed still has their full names. */
+export const withCurrentNames = (s: DraftState): DraftState => ({
+  ...s,
+  order: s.order?.map(rename) ?? null,
+  bombs: s.bombs?.map((b) => ({ ...b, from: rename(b.from), to: rename(b.to) })) ?? null,
+});
 
 export const quarterOf = (m: Movie) => Math.ceil(Number(m.releaseDate.slice(5, 7)) / 3);
 

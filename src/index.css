@@ -492,7 +492,6 @@ h2 { font-size: 20px; }
 .compact .movie-row { padding: 6px 8px; gap: 8px; flex-wrap: nowrap; }
 .compact .movie-poster-wrap { width: 28px; height: 42px; }
 .compact .movie-title { font-size: 12px; margin-bottom: 0; }
-.compact .bomb-emoji { left: auto; right: -5px; top: 8px; }
 .spend { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--text-dim); }
 .spend.over { color: var(--red); }
 .movie-poster-wrap { cursor: default; }
@@ -503,7 +502,6 @@ h2 { font-size: 20px; }
 .chip { align-self: center; margin-top: 8px; }
 .app-footer { margin-bottom: 70px; }
 .columns:not(.compact) .movie-info { text-align: center; }
-.columns:not(.compact) .movie-row:has(.bomb-emoji) .movie-poster-col { margin-right: 16px; }
 .sort-bar { margin-top: 16px; }
 
 /* ── Top Missed Movies ── */
@@ -602,3 +600,5 @@ h2 { font-size: 20px; }
 .stat-value.editable:hover { color: var(--gold); }
 .movie-stat .tag.entered { border: 1px solid var(--gold); color: var(--gold); }
 .tag.entered { border: 1px solid var(--gold); }
+.movie-poster-col .bomb-emoji { left: auto; right: -14px; top: -8px; transform: none; z-index: 1; font-size: 28px; filter: drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 6px rgba(245, 200, 66, 0.6)); }
+.compact .movie-poster-col .bomb-emoji { right: -9px; top: -7px; font-size: 20px; }
