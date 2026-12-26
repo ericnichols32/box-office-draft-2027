@@ -781,3 +781,10 @@ h2 { font-size: 20px; }
 /* Phones have no hover. */
 @media (hover: none) { .drop-pick { opacity: 0.7; } }
 .owed { display: block; color: var(--gold); }
+
+.practice { text-align: center; margin-bottom: 16px; }
+.practice p { margin-bottom: 12px; }
+.practice .row { justify-content: center; }
+.practice small { display: block; margin-top: 10px; color: var(--text-dim); }
+.columns.compact.mock { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.reset + .reset { margin-left: 8px; }

@@ -6,6 +6,7 @@ import movieList from './data/movies.json';
 import {
   BUDGET_CAP,
   EMPTY_DRAFT,
+  ROUNDS,
   PLAYERS,
   TOTAL_PICKS,
   blockedReason,
@@ -25,6 +26,7 @@ import {
 } from './draft/logic';
 import { mergeMovie, missedMovies, profitOf, pushed, teamScore, type Estimate, type Figure } from './draft/score';
 import { store, type Extras } from './draft/store';
+import { loadPractice, savePractice, type Practice } from './draft/practice';
 
 const money = (m: number) => (m >= 1000 ? `$${+(m / 1000).toFixed(3)}B` : `$${+m.toFixed(1)}M`);
 const shortDate = (d: string) =>
@@ -380,7 +382,10 @@ export default function App() {
 
   const [extras, setExtras] = useState<Extras>({ posters: {}, figures: {} });
   const { posters } = extras;
+  const [mock, setMock] = useState(loadPractice);
+  const [settingUp, setSettingUp] = useState(false);
 
+  useEffect(() => savePractice(mock), [mock]);
   useEffect(() => store.subscribe(setState, (e) => setError(e.message)), []);
   useEffect(() => store.subscribeExtras(setExtras, (e) => setError(e.message)), []);
 
@@ -408,7 +413,22 @@ export default function App() {
   const owed = emptySlots(state).length;
   const bombTurn = bombs?.find((b) => b.movieId === null);
   const picker = drafting ? pickerAt(order, picks.length) : bombTurn?.from;
-  const used = taken(state);
+  // Until the real draft order is entered, everyone plays with a mock team.
+  const practising = !order && !settingUp;
+  const editMock = (change: (m: Practice) => Practice) => setMock(change);
+  const name = mock.name;
+  const mockIds = (name ? (mock.teams[name] ?? []) : []).filter((id) => movies.has(id));
+  const mockState: DraftState = {
+    ...EMPTY_DRAFT,
+    order: name ? [name] : null,
+    picks: mockIds,
+    added: state.added,
+    predictions: mock.predictions,
+  };
+  const setTeam = (ids: string[]) => name && editMock((m) => ({ ...m, teams: { ...m.teams, [name]: ids } }));
+  const mockBlocked = (m: Movie) =>
+    !name ? 'Select your name first' : mockIds.length >= ROUNDS ? 'Your team is full' : blockedReason(mockState, movies, m);
+  const used = practising ? new Set(mockIds) : taken(state);
   const totals = order ? order.map((p) => teamScore(state, movies, p).total) : [];
   const best = Math.max(...totals);
   // Nobody wears the crown until there is something to lead with.
@@ -437,9 +457,52 @@ export default function App() {
       </div>
     </header>
     <main>
-      {!store.shared && <p className="warning">Practice mode: picks are saved in this browser only.</p>}
+      {!store.shared && <p className="warning">Local test copy: nothing here reaches the live site.</p>}
 
-      {!order && <OrderSetup onStart={(o) => save((s) => (s.order ? s : { ...s, order: o }))} />}
+      {practising && (
+        <>
+          <section className="panel practice">
+            <p>
+              <strong>Practice mode.</strong> Select your name, then browse and pick from the movies below to create your mock movie
+              team for the year
+            </p>
+            <div className="row">
+              {PLAYERS.map((p) => (
+                <button key={p} className={p === name ? 'primary' : ''} aria-pressed={p === name} onClick={() => editMock((m) => ({ ...m, name: p }))}>
+                  {p}
+                </button>
+              ))}
+            </div>
+            {name && (
+              <small>
+                {mockIds.length} of {ROUNDS} picked. Only you can see this team, and it does not count.
+              </small>
+            )}
+          </section>
+          {name && (
+            <section className="columns compact mock">
+              <Team
+                player={name}
+                state={mockState}
+                movies={movies}
+                posters={posters}
+                active
+                leading={false}
+                compact
+                sort="release"
+                onDrop={(dropped) => setTeam(mockIds.filter((id) => id !== dropped.id))}
+              />
+            </section>
+          )}
+        </>
+      )}
+
+      {!order && settingUp && (
+        <>
+          <OrderSetup onStart={(o) => save((s) => (s.order ? s : { ...s, order: o }))} />
+          <button onClick={() => setSettingUp(false)}>Back to practice</button>
+        </>
+      )}
 
       {order && (
         <div className="turn">
@@ -520,11 +583,11 @@ export default function App() {
           </p>
           <section className="movies">
             {shown.map((m) => {
-              const reason = drafting ? blockedReason(state, movies, m) : null;
+              const reason = practising ? mockBlocked(m) : drafting ? blockedReason(state, movies, m) : null;
               return (
                 <div key={m.id} className="card">
                 <PosterTools movie={m} uploaded={m.id in posters} />
-                <button className="movie" disabled={!picker || !!reason} title={reason ?? ''} onClick={() => setChoice(m.id)}>
+                <button className="movie" disabled={(!picker && !practising) || !!reason} title={reason ?? ''} onClick={() => (practising ? setTeam([...mockIds, m.id]) : setChoice(m.id))}>
                   <Poster key={posters[m.id] ?? m.posterUrl} movie={posters[m.id] ? { ...m, posterUrl: posters[m.id] } : m} />
                   <strong>{m.title}</strong>
                   <small>
@@ -535,15 +598,31 @@ export default function App() {
               );
             })}
           </section>
-          <AddMovie onAdd={(m) => save((s) => ({ ...s, added: [...s.added, m] }))} />
-          <Bonuses state={state} movies={movies} save={save} />
+          {practising ? (
+            // Practice guesses stay in this browser, away from the real ones.
+            <Bonuses
+              state={mockState}
+              movies={movies}
+              save={(change) => editMock((m) => ({ ...m, predictions: change({ ...EMPTY_DRAFT, predictions: m.predictions }).predictions }))}
+            />
+          ) : (
+            <>
+              <AddMovie onAdd={(m) => save((s) => ({ ...s, added: [...s.added, m] }))} />
+              <Bonuses state={state} movies={movies} save={save} />
+            </>
+          )}
+          {practising && (
+            <button className="reset" onClick={() => window.confirm('Leave practice and set up the real draft?') && setSettingUp(true)}>
+              Draft night: enter the draft order
+            </button>
+          )}
         </>
       )}
 
       {order && (
         <button
           className="reset"
-          onClick={() => window.confirm('Erase the whole draft for everyone? This cannot be undone.') && save(() => EMPTY_DRAFT)}
+          onClick={() => window.confirm('Erase the whole draft for everyone? This cannot be undone.') && (setSettingUp(false), save(() => EMPTY_DRAFT))}
         >
           Reset draft
         </button>
