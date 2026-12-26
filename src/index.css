@@ -13,7 +13,7 @@ button:disabled { opacity: .4; cursor: default; }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .warning { color: var(--bad); margin: 0 0 10px; }
 .panel { background: var(--card); border-radius: 12px; padding: 14px; margin: 14px 0; }
-.panel button, .panel input { background: var(--bg); }
+.panel button:not(.primary), .panel input { background: var(--bg); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .turn { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg); border-bottom: 2px solid var(--accent); padding: 10px 0; }
 .turn strong { display: block; font-size: 20px; }

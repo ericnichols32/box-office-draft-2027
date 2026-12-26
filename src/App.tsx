@@ -27,8 +27,10 @@ const shortDate = (d: string) =>
   new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 function Poster({ movie }: { movie: Movie }) {
-  return movie.posterUrl ? (
-    <img className="poster" src={movie.posterUrl} alt="" loading="lazy" />
+  // Wikipedia renames and removes images, so a saved address can go dead.
+  const [dead, setDead] = useState(false);
+  return movie.posterUrl && !dead ? (
+    <img className="poster" src={movie.posterUrl} alt="" loading="lazy" onError={() => setDead(true)} />
   ) : (
     <div className="poster placeholder">{movie.title}</div>
   );
