@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '10 12 * * *' # daily box office refresh
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -23,6 +25,16 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      # Refresh the figures first, so this same run publishes them.
+      - if: github.event_name != 'push'
+        run: |
+          node scripts/update-figures.mjs
+          if [ -n "$(git status --porcelain src/data/figures.json)" ]; then
+            git config user.name "box-office-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Daily box office update" src/data/figures.json
+            git push
+          fi
       - run: npm run test
       - run: npm run build
         env:

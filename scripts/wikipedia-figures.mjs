@@ -93,7 +93,7 @@ export function parseReleaseDate(text) {
   return `${MONTH_ABBR[pick.month - 1]} ${pick.day}`;
 }
 
-function infoboxField(wikitext, name) {
+export function infoboxField(wikitext, name) {
   const re = new RegExp(`\\|\\s*${name}\\s*=([\\s\\S]*?)(?=\\n\\s*\\||\\n\\}\\})`, 'i');
   const m = wikitext.match(re);
   return m ? m[1] : null;

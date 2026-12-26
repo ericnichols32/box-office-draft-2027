@@ -2,17 +2,25 @@
 // Without them (local development), it is saved in this browser only.
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously } from 'firebase/auth';
-import { collection, deleteDoc, doc, getFirestore, onSnapshot, runTransaction, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, deleteField, doc, getFirestore, onSnapshot, runTransaction, setDoc } from 'firebase/firestore';
 import { EMPTY_DRAFT, type DraftState } from './logic';
+import type { Entered } from './score';
+
+/** Things players add by hand. Kept apart from the draft, so a reset keeps them. */
+export interface Extras {
+  posters: Record<string, string>;
+  figures: Record<string, Entered>;
+}
 
 export interface Store {
   shared: boolean;
   subscribe(next: (state: DraftState) => void, fail: (e: Error) => void): () => void;
   update(change: (state: DraftState) => DraftState): Promise<void>;
-  /** Hand-uploaded posters, by movie id. Kept apart from the draft, so a reset keeps them. */
-  subscribePosters(next: (posters: Record<string, string>) => void, fail: (e: Error) => void): () => void;
+  subscribeExtras(next: (extras: Extras) => void, fail: (e: Error) => void): () => void;
   /** Saves an uploaded poster, or removes it when null. */
   setPoster(movieId: string, image: string | null): Promise<void>;
+  /** Saves a typed-in budget or gross, or clears it when null. */
+  setFigure(movieId: string, field: keyof Entered, value: number | null): Promise<void>;
 }
 
 const env = import.meta.env;
@@ -28,24 +36,26 @@ function firebaseStore(): Store {
   // Invisible to players: no name or password, it only keeps strangers' scripts out.
   const ready = signInAnonymously(getAuth(app));
 
-  // One document per poster: together they would outgrow a single document.
+  // One document per poster or typed figure: posters would outgrow a single document.
   const posterRef = (id: string) => doc(ref.firestore, 'drafts2027', `poster-${id}`);
 
   return {
     shared: true,
-    subscribePosters(next, fail) {
+    subscribeExtras(next, fail) {
       let stop = () => {};
       let cancelled = false;
       ready.then(() => {
         if (cancelled) return;
         stop = onSnapshot(
           collection(ref.firestore, 'drafts2027'),
-          (snap) =>
-            next(
-              Object.fromEntries(
-                snap.docs.filter((d) => d.id.startsWith('poster-')).map((d) => [d.id.slice(7), d.data().image as string]),
-              ),
-            ),
+          (snap) => {
+            const extras: Extras = { posters: {}, figures: {} };
+            for (const d of snap.docs) {
+              if (d.id.startsWith('poster-')) extras.posters[d.id.slice(7)] = d.data().image as string;
+              if (d.id.startsWith('figures-')) extras.figures[d.id.slice(8)] = d.data() as Entered;
+            }
+            next(extras);
+          },
           fail,
         );
       }, fail);
@@ -53,6 +63,10 @@ function firebaseStore(): Store {
         cancelled = true;
         stop();
       };
+    },
+    async setFigure(movieId, field, value) {
+      await ready;
+      await setDoc(doc(ref.firestore, 'drafts2027', `figures-${movieId}`), { [field]: value ?? deleteField() }, { merge: true });
     },
     async setPoster(movieId, image) {
       await ready;
@@ -93,23 +107,33 @@ function localStore(): Store {
   const listeners = new Set<(s: DraftState) => void>();
   window.addEventListener('storage', () => listeners.forEach((l) => l(read())));
 
-  const POSTERS = 'draft2027-posters';
-  const readPosters = (): Record<string, string> => JSON.parse(localStorage.getItem(POSTERS) ?? '{}');
-  const posterListeners = new Set<(p: Record<string, string>) => void>();
+  const EXTRAS = 'draft2027-extras';
+  const readExtras = (): Extras => JSON.parse(localStorage.getItem(EXTRAS) ?? '{"posters":{},"figures":{}}');
+  const extraListeners = new Set<(e: Extras) => void>();
+  const writeExtras = (change: (e: Extras) => void) => {
+    const extras = readExtras();
+    change(extras);
+    localStorage.setItem(EXTRAS, JSON.stringify(extras));
+    extraListeners.forEach((l) => l(extras));
+  };
 
   return {
     shared: false,
-    subscribePosters(next) {
-      posterListeners.add(next);
-      next(readPosters());
-      return () => posterListeners.delete(next);
+    subscribeExtras(next) {
+      extraListeners.add(next);
+      next(readExtras());
+      return () => extraListeners.delete(next);
     },
     async setPoster(movieId, image) {
-      const posters = readPosters();
-      if (image) posters[movieId] = image;
-      else delete posters[movieId];
-      localStorage.setItem(POSTERS, JSON.stringify(posters));
-      posterListeners.forEach((l) => l(posters));
+      writeExtras((e) => {
+        if (image) e.posters[movieId] = image;
+        else delete e.posters[movieId];
+      });
+    },
+    async setFigure(movieId, field, value) {
+      writeExtras((e) => {
+        e.figures[movieId] = { ...e.figures[movieId], [field]: value ?? undefined };
+      });
     },
     subscribe(next) {
       listeners.add(next);

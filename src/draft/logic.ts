@@ -16,6 +16,9 @@ export interface Movie {
   estimated?: boolean; // true when nobody has published the budget
   basis?: string; // where an estimate came from
   posterUrl: string | null;
+  gross?: number | null; // worldwide, $ millions
+  budgetEntered?: boolean; // budget typed in by one of the players
+  grossEntered?: boolean; // gross typed in by one of the players
 }
 
 export interface Bomb {
